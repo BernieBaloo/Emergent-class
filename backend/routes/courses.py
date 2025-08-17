@@ -2,9 +2,9 @@ from fastapi import APIRouter, HTTPException, status, Depends
 from motor.motor_asyncio import AsyncIOMotorDatabase
 from typing import List
 
-from ..data.course_data import COURSE_MODULES, FINAL_EXAM, COURSE_REQUIREMENTS
-from ..models.course import CourseModule, FinalExam, CourseRequirements
-from ..server import get_database
+from data.course_data import COURSE_MODULES, FINAL_EXAM, COURSE_REQUIREMENTS
+from models.course import CourseModule, FinalExam, CourseRequirements
+from server import get_database
 
 router = APIRouter(prefix="/courses", tags=["courses"])
 
