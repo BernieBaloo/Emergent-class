@@ -261,30 +261,49 @@ COURSE_MODULES = [
     {
         "id": 4,
         "title": "Psychological Factors and Driving Distractions",
-        "duration": 45,
+        "duration": 60,
         "completed": False,
         "timeSpent": 0,
         "required": True,
+        "readingTime": 30,
+        "videoTime": 15,
+        "chartTime": 15,
         "content": {
             "sections": [
                 {
                     "title": "Emotional State and Driving Performance",
-                    "content": "Emotions significantly impact driving ability. Anger, sadness, excitement, and stress can impair judgment, slow reaction times, and increase risk-taking behavior. Studies show that emotionally distressed drivers are 10 times more likely to be involved in crashes. Recognizing emotional states and managing them is crucial for safe driving."
+                    "content": "A driver's emotional and psychological state has profound effects on driving ability, reaction time, and decision-making processes. Strong emotions such as anger, sadness, excitement, anxiety, or stress can significantly impair critical driving functions including judgment, attention span, risk assessment, and impulse control. Research demonstrates that emotionally distressed drivers are up to 10 times more likely to be involved in traffic crashes compared to drivers in normal emotional states. Anger narrows focus and increases risk-taking behavior, while sadness can slow reaction times and reduce attention to surroundings. Excessive excitement or euphoria can lead to overconfidence and poor decision-making, while anxiety and stress cause distraction and hesitation in critical situations. Personal crises such as relationship problems, job loss, financial difficulties, health issues, or family emergencies can create persistent emotional distraction that lasts for days or weeks. Recognizing emotional states and their impact on driving ability is the first step in managing them effectively. Strategies for emotional management include taking time to calm down before driving, using relaxation techniques, avoiding driving when extremely upset, and seeking professional help for persistent emotional problems that interfere with daily functioning.",
+                    "wordCount": 188,
+                    "readingTimeSeconds": 51
                 },
                 {
-                    "title": "New York's Cell Phone and Texting Laws",
-                    "content": "New York prohibits all handheld electronic device use while driving, including texting, calling, and internet browsing. Hands-free devices are permitted for drivers 18 and older. Violations result in fines ($50-$450), points (5 points), and license suspension for novice drivers. Emergency calls to 911 are the only exception."
+                    "title": "New York's Electronic Device and Texting Laws",
+                    "content": "New York has some of the strictest electronic device laws in the nation, prohibiting all handheld electronic device use while driving, including texting, calling, email, internet browsing, gaming, and photography. The law applies to all handheld portable electronic devices including cell phones, smartphones, tablets, GPS devices, and gaming systems. Hands-free devices are permitted for drivers 18 and older through Bluetooth, voice activation, or one-touch activation, but devices cannot be held in the hand even when using hands-free features. Drivers under 18 are prohibited from using any electronic devices, including hands-free systems, except for emergency calls to 911. Violations result in escalating penalties: first offense carries a fine of $50-200 and 5 points, second offense within 18 months increases to $50-250 and 5 points, third and subsequent offenses result in $50-450 fines and 5 points. For novice drivers (junior license or learner permit), any electronic device violation results in immediate 120-day license suspension. The only legal exception is emergency calls to 911, police, fire department, or medical emergency services. Even at red lights or in stopped traffic, handheld device use remains illegal and subject to citation.",
+                    "wordCount": 195,
+                    "readingTimeSeconds": 52
                 },
                 {
-                    "title": "Types of Driving Distractions",
-                    "content": "Distractions fall into three categories: Visual (taking eyes off road), Manual (taking hands off wheel), and Cognitive (taking mind off driving). Common distractions include passengers, eating, grooming, navigation systems, and climate controls. Texting is particularly dangerous as it involves all three types of distraction simultaneously."
+                    "title": "Understanding the Three Types of Driving Distractions",
+                    "content": "Driving distractions are categorized into three distinct types that can occur individually or simultaneously, with combinations being particularly dangerous. Visual distractions take the driver's eyes off the road and include looking at passengers, checking mirrors excessively, reading billboards or signs, looking at crash scenes or roadside activities, using navigation systems, and adjusting radio or climate controls. Manual distractions require taking hands off the steering wheel, such as eating or drinking, grooming activities like applying makeup or shaving, reaching for objects in the vehicle, adjusting seats or mirrors while driving, and handling pets or cargo. Cognitive distractions occur when the mind is not focused on driving tasks, including engaging in intense conversations, daydreaming or being lost in thought, thinking about personal problems or work issues, being under the influence of substances, and experiencing strong emotions. Texting while driving is particularly deadly because it involves all three types of distraction simultaneously: visual (looking at the screen), manual (typing or holding the device), and cognitive (composing and reading messages). Research shows that texting increases crash risk by 23 times compared to focused driving, making it one of the most dangerous activities possible behind the wheel.",
+                    "wordCount": 195,
+                    "readingTimeSeconds": 52
                 },
                 {
-                    "title": "Fatigue and Drowsy Driving",
-                    "content": "Drowsy driving causes over 100,000 crashes annually nationwide. Warning signs include heavy eyelids, frequent yawning, drifting lanes, missing exits, and difficulty remembering recent driving. Risk factors include shift work, sleep disorders, medications, and driving during natural low-energy periods (2-4 AM and 2-4 PM)."
+                    "title": "Fatigue and Drowsy Driving Recognition",
+                    "content": "Drowsy driving is a serious safety hazard that causes over 100,000 crashes, 71,000 injuries, and 1,550 deaths annually nationwide, with many more incidents going unreported because drowsiness is difficult to measure after crashes occur. Warning signs of drowsy driving include heavy eyelids or frequent blinking, frequent yawning or rubbing eyes, difficulty maintaining lane position or drifting, missing exits, traffic signs, or turns, difficulty remembering the last few miles driven, frequent head nodding or microsleep episodes lasting 1-4 seconds, and feeling restless, irritable, or aggressive. High-risk factors for drowsy driving include shift workers, especially those working nights or rotating schedules, drivers with untreated sleep disorders like sleep apnea, drivers taking medications that cause drowsiness, young drivers aged 16-24 who often have irregular sleep patterns, commercial drivers operating on tight schedules, and anyone who has slept less than 6 hours in the previous 24 hours. Natural circadian rhythm low points occur between 2-4 AM and 2-4 PM, making these times particularly dangerous for drowsy driving. The only effective countermeasure for drowsiness is sleep - caffeine and other stimulants provide only temporary alertness and can mask dangerous fatigue levels.",
+                    "wordCount": 200,
+                    "readingTimeSeconds": 54
                 }
             ]
         },
+        "videos": [
+            {
+                "id": "distraction-effects-video",
+                "title": "The Impact of Distracted Driving",
+                "duration": 260,
+                "description": "Demonstration of reaction time with various distractions"
+            }
+        ],
         "quiz": {
             "questions": [
                 {
