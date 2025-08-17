@@ -4,15 +4,15 @@ from bson import ObjectId
 from datetime import datetime
 from typing import List
 
-from ..models.progress import (
+from models.progress import (
     UserProgress, ModuleProgress, FinalExamAttempt,
     TimeUpdateRequest, ModuleCompleteRequest, QuizSubmissionRequest, 
     FinalExamSubmissionRequest, ProgressResponse
 )
-from ..models.certificate import Certificate
-from ..auth import get_current_user_id
-from ..server import get_database
-from ..data.course_data import COURSE_MODULES, FINAL_EXAM
+from models.certificate import Certificate
+from auth import get_current_user_id
+from server import get_database
+from data.course_data import COURSE_MODULES, FINAL_EXAM
 
 router = APIRouter(prefix="/user", tags=["user progress"])
 
