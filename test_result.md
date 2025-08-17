@@ -232,17 +232,14 @@ metadata:
 
 test_plan:
   current_focus:
-    - "User Registration with Age Validation"
-    - "User Login Functionality"
-    - "Course Module Navigation"
     - "Progress Tracking and Time Validation"
-    - "Quiz Functionality and Scoring"
-    - "Final Exam Completion"
-    - "Certificate Generation"
-  stuck_tasks: []
-  test_all: true
-  test_priority: "high_first"
+  stuck_tasks:
+    - "Progress Tracking and Time Validation"
+  test_all: false
+  test_priority: "stuck_first"
 
 agent_communication:
   - agent: "testing"
     message: "Starting comprehensive testing of NYS PIRP Defensive Driving Course application. Will test complete user journey from registration to certificate completion."
+  - agent: "testing"
+    message: "TESTING COMPLETE: Successfully tested authentication flow (registration, login, age validation), course interface (navigation, UI), and responsive design. CRITICAL ISSUE FOUND: Backend authentication race condition on /api/user/progress endpoint prevents proper progress tracking initialization. This blocks testing of quiz functionality, final exam, and certificate generation. The JWT authentication system works correctly, but there's a timing issue during initial page load."
