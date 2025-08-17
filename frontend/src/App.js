@@ -110,9 +110,14 @@ function App() {
   const handleFinalExamComplete = (passed) => {
     if (passed) {
       setCourseCompleted(true);
+      // Get student name for certificate
+      const name = prompt("Please enter your name for the certificate:") || "Course Participant";
+      setStudentName(name);
+      localStorage.setItem('studentName', name);
+      
       toast({
         title: "Congratulations! 🎉",
-        description: "You've successfully completed the NY Defensive Driving Course!",
+        description: "You've successfully completed the NYS PIRP Course and earned your certificate!",
       });
     } else {
       toast({
