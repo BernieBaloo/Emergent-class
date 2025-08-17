@@ -1,63 +1,85 @@
 import React, { useState, useEffect } from 'react';
 import './App.css';
+import AuthWrapper from './components/AuthWrapper';
 import Sidebar from './components/Sidebar';
 import ModuleContent from './components/ModuleContent';
 import Quiz from './components/Quiz';
 import ComplianceInfo from './components/ComplianceInfo';
 import Certificate from './components/Certificate';
-import { courseModules, finalExam, courseRequirements } from './mock/courseData';
+import LoadingSpinner from './components/LoadingSpinner';
+import ErrorMessage from './components/ErrorMessage';
 import { Toaster } from './components/ui/toaster';
+import { authService, certificateService } from './services/api';
+import { useCourse } from './hooks/useCourse';
 import { useToast } from './hooks/use-toast';
 
 function App() {
-  const [modules, setModules] = useState([]);
+  const [user, setUser] = useState(null);
   const [currentModule, setCurrentModule] = useState(1);
   const [showFinalExam, setShowFinalExam] = useState(false);
   const [showCompliance, setShowCompliance] = useState(false);
   const [courseCompleted, setCourseCompleted] = useState(false);
-  const [studentName, setStudentName] = useState('');
+  const [certificate, setCertificate] = useState(null);
   const { toast } = useToast();
 
-  // Load data from localStorage on component mount
+  const {
+    modules,
+    finalExam,
+    requirements,
+    progress,
+    loading: courseLoading,
+    error: courseError,
+    updateTimeSpent,
+    submitQuiz,
+    submitFinalExam,
+    calculateProgress,
+    isFinalExamUnlocked,
+    refreshCourse
+  } = useCourse();
+
+  // Initialize user on app load
   useEffect(() => {
-    const savedModules = localStorage.getItem('defensiveDrivingModules');
-    const savedCurrentModule = localStorage.getItem('currentModule');
-    const savedCourseCompleted = localStorage.getItem('courseCompleted');
-    const savedStudentName = localStorage.getItem('studentName');
-
-    if (savedModules) {
-      setModules(JSON.parse(savedModules));
-    } else {
-      setModules(courseModules);
-    }
-
-    if (savedCurrentModule) {
-      setCurrentModule(JSON.parse(savedCurrentModule));
-    }
-
-    if (savedCourseCompleted) {
-      setCourseCompleted(JSON.parse(savedCourseCompleted));
-    }
-
-    if (savedStudentName) {
-      setStudentName(savedStudentName);
+    const currentUser = authService.getCurrentUser();
+    if (currentUser) {
+      setUser(currentUser);
     }
   }, []);
 
-  // Save to localStorage whenever modules change
+  // Check for course completion and certificate
   useEffect(() => {
-    if (modules.length > 0) {
-      localStorage.setItem('defensiveDrivingModules', JSON.stringify(modules));
+    if (progress?.courseCompleted && progress?.certificateIssued) {
+      setCourseCompleted(true);
+      
+      // Load certificate data
+      if (progress.certificateId) {
+        loadCertificate();
+      }
     }
-  }, [modules]);
+  }, [progress]);
 
-  useEffect(() => {
-    localStorage.setItem('currentModule', JSON.stringify(currentModule));
-  }, [currentModule]);
+  const loadCertificate = async () => {
+    try {
+      const certData = await certificateService.getCertificate();
+      setCertificate(certData);
+    } catch (err) {
+      console.error('Failed to load certificate:', err);
+    }
+  };
 
-  useEffect(() => {
-    localStorage.setItem('courseCompleted', JSON.stringify(courseCompleted));
-  }, [courseCompleted]);
+  const handleAuthSuccess = (userData) => {
+    setUser(userData);
+    toast({
+      title: "Welcome!",
+      description: "You can now start your defensive driving course.",
+    });
+  };
+
+  const handleLogout = () => {
+    authService.logout();
+    setUser(null);
+    setCourseCompleted(false);
+    setCertificate(null);
+  };
 
   const handleModuleSelect = (moduleId) => {
     if (moduleId === 'final-exam') {
@@ -75,114 +97,70 @@ function App() {
     }
   };
 
-  const handleModuleComplete = (moduleId) => {
-    setModules(prevModules => 
-      prevModules.map(module => 
-        module.id === moduleId 
-          ? { ...module, completed: true }
-          : module
-      )
-    );
-
+  const handleModuleComplete = async (moduleId) => {
+    // This is handled by the Quiz component through submitQuiz
+    // Just show a success message
     toast({
       title: "Module Completed!",
       description: `You've successfully completed Module ${moduleId}. Great job!`,
     });
-
-    // Check if all modules are completed
-    const updatedModules = modules.map(module => 
-      module.id === moduleId ? { ...module, completed: true } : module
-    );
-    
-    if (updatedModules.every(module => module.completed)) {
-      toast({
-        title: "All Modules Complete!",
-        description: "You can now take the final assessment to get your certificate.",
-      });
-    }
   };
 
-  const handleTimeUpdate = (moduleId, timeSpent) => {
-    setModules(prevModules =>
-      prevModules.map(module =>
-        module.id === moduleId
-          ? { ...module, timeSpent }
-          : module
-      )
-    );
-  };
-
-  const handleFinalExamComplete = (passed) => {
+  const handleFinalExamComplete = async (passed, examResult) => {
     if (passed) {
       setCourseCompleted(true);
-      // Get student name for certificate
-      const name = prompt("Please enter your name for the certificate:") || "Course Participant";
-      setStudentName(name);
-      localStorage.setItem('studentName', name);
       
-      toast({
-        title: "Congratulations! 🎉",
-        description: "You've successfully completed the NYS PIRP Course and earned your certificate!",
-      });
-    } else {
-      toast({
-        title: "Please Try Again",
-        description: "You need 80% to pass the final assessment. Review the material and retake the exam.",
-        variant: "destructive"
-      });
+      if (examResult.certificateId) {
+        toast({
+          title: "Congratulations! 🎉",
+          description: "You've successfully completed the NYS PIRP Course and earned your certificate!",
+        });
+        await loadCertificate();
+      } else {
+        toast({
+          title: "Exam Passed!",
+          description: "You've passed the final exam. Please ensure all requirements are met for certification.",
+        });
+      }
     }
   };
 
-  const calculateProgress = () => {
-    if (modules.length === 0) return 0;
-    const completedModules = modules.filter(module => module.completed).length;
-    return (completedModules / modules.length) * 100;
-  };
-
-  const getTotalTimeSpent = () => {
-    return modules.reduce((acc, module) => acc + module.timeSpent, 0);
-  };
-
-  const meetsTimeRequirement = () => {
-    return getTotalTimeSpent() >= courseRequirements.minimumTime;
-  };
-
-  const handleDownloadCertificate = () => {
-    // In a real app, this would generate and download a PDF certificate
-    toast({
-      title: "Certificate Downloaded",
-      description: "Your PIRP certificate has been saved to your downloads folder.",
-    });
+  const handleDownloadCertificate = async () => {
+    if (certificate?.certificateId) {
+      try {
+        await certificateService.downloadCertificate(certificate.certificateId);
+        toast({
+          title: "Certificate Downloaded",
+          description: "Your PIRP certificate has been saved to your downloads folder.",
+        });
+      } catch (err) {
+        toast({
+          title: "Download Failed",
+          description: "Failed to download certificate. Please try again.",
+          variant: "destructive"
+        });
+      }
+    }
   };
 
   const handleNewCourse = () => {
-    // Reset course data for a new student
-    if (confirm("Are you sure you want to start a new course? This will reset all progress.")) {
-      localStorage.clear();
-      setModules(courseModules);
-      setCurrentModule(1);
-      setCourseCompleted(false);
-      setStudentName('');
-      setShowFinalExam(false);
-      setShowCompliance(false);
+    if (confirm("Are you sure you want to start a new course? This will log you out.")) {
+      handleLogout();
       toast({
-        title: "Course Reset",
-        description: "Starting fresh course for new student.",
+        title: "Logged Out",
+        description: "You can register a new student or log in with different credentials.",
       });
     }
   };
 
-  const allModulesCompleted = modules.every(module => module.completed);
-  const currentModuleData = modules.find(module => module.id === currentModule);
-
   // Show certificate if course is completed
-  if (courseCompleted) {
+  if (courseCompleted && certificate) {
     return (
       <div className="min-h-screen bg-slate-100">
         <Certificate
-          studentName={studentName}
-          completionDate={new Date()}
-          courseHours="5.5"
+          studentName={certificate.studentName}
+          completionDate={certificate.completionDate}
+          courseHours={certificate.totalCourseTime.toString()}
           onDownload={handleDownloadCertificate}
           onNewCourse={handleNewCourse}
         />
@@ -192,70 +170,101 @@ function App() {
   }
 
   return (
-    <div className="flex h-screen bg-slate-100">
-      <Sidebar
-        modules={modules}
-        currentModule={currentModule}
-        onModuleSelect={handleModuleSelect}
-        progress={calculateProgress()}
-        finalExamUnlocked={allModulesCompleted && meetsTimeRequirement()}
-      />
-      
-      <div className="flex-1 flex flex-col">
-        {showCompliance ? (
-          <div className="flex-1 overflow-y-auto bg-white">
-            <ComplianceInfo />
-          </div>
-        ) : showFinalExam ? (
-          <Quiz
-            questions={finalExam.questions}
-            moduleTitle="Final Assessment - PIRP"
-            onComplete={handleFinalExamComplete}
-            onBack={() => setShowFinalExam(false)}
-            isFinalExam={true}
-          />
-        ) : currentModuleData ? (
-          <ModuleContent
-            module={currentModuleData}
-            onComplete={handleModuleComplete}
-            onTimeUpdate={handleTimeUpdate}
-            isCompleted={currentModuleData.completed}
-          />
-        ) : (
-          <div className="flex-1 flex items-center justify-center">
-            <div className="text-center max-w-2xl mx-auto p-8">
-              <h2 className="text-3xl font-bold text-slate-800 mb-4">
-                Welcome to NYS PIRP Defensive Driving Course
-              </h2>
-              <p className="text-slate-600 mb-6">
-                This New York State approved Point and Insurance Reduction Program (PIRP) course 
-                will help you become a safer driver while reducing points on your license and 
-                lowering your insurance premiums.
-              </p>
-              <div className="grid md:grid-cols-3 gap-4 text-center">
-                <div className="bg-white p-4 rounded-lg shadow">
-                  <div className="text-2xl font-bold text-blue-600 mb-2">4</div>
-                  <div className="text-sm text-slate-600">Points Reduced</div>
-                </div>
-                <div className="bg-white p-4 rounded-lg shadow">
-                  <div className="text-2xl font-bold text-green-600 mb-2">10%</div>
-                  <div className="text-sm text-slate-600">Insurance Discount</div>
-                </div>
-                <div className="bg-white p-4 rounded-lg shadow">
-                  <div className="text-2xl font-bold text-purple-600 mb-2">5.5</div>
-                  <div className="text-sm text-slate-600">Hours of Content</div>
-                </div>
-              </div>
-              <p className="text-sm text-slate-500 mt-4">
-                Select a module from the sidebar to begin your course.
-              </p>
+    <AuthWrapper user={user} onAuthSuccess={handleAuthSuccess}>
+      <div className="flex h-screen bg-slate-100">
+        <Sidebar
+          modules={modules}
+          currentModule={currentModule}
+          onModuleSelect={handleModuleSelect}
+          progress={calculateProgress()}
+          finalExamUnlocked={isFinalExamUnlocked()}
+          onLogout={handleLogout}
+          user={user}
+        />
+        
+        <div className="flex-1 flex flex-col">
+          {courseLoading ? (
+            <div className="flex-1 flex items-center justify-center">
+              <LoadingSpinner text="Loading course content..." />
             </div>
-          </div>
-        )}
+          ) : courseError ? (
+            <div className="flex-1 flex items-center justify-center">
+              <ErrorMessage
+                title="Failed to Load Course"
+                message={courseError}
+                onRetry={refreshCourse}
+              />
+            </div>
+          ) : showCompliance ? (
+            <div className="flex-1 overflow-y-auto bg-white">
+              <ComplianceInfo />
+            </div>
+          ) : showFinalExam ? (
+            <Quiz
+              questions={finalExam?.questions || []}
+              moduleTitle="Final Assessment - PIRP"
+              onComplete={handleFinalExamComplete}
+              onBack={() => setShowFinalExam(false)}
+              isFinalExam={true}
+              onSubmit={submitFinalExam}
+            />
+          ) : currentModule && modules.length > 0 ? (
+            (() => {
+              const currentModuleData = modules.find(module => module.id === currentModule);
+              return currentModuleData ? (
+                <ModuleContent
+                  module={currentModuleData}
+                  onComplete={handleModuleComplete}
+                  onTimeUpdate={updateTimeSpent}
+                  onQuizSubmit={submitQuiz}
+                  isCompleted={currentModuleData.completed}
+                />
+              ) : (
+                <div className="flex-1 flex items-center justify-center">
+                  <ErrorMessage
+                    title="Module Not Found"
+                    message="The selected module could not be found."
+                    showRetry={false}
+                  />
+                </div>
+              );
+            })()
+          ) : (
+            <div className="flex-1 flex items-center justify-center">
+              <div className="text-center max-w-2xl mx-auto p-8">
+                <h2 className="text-3xl font-bold text-slate-800 mb-4">
+                  Welcome to NYS PIRP Defensive Driving Course
+                </h2>
+                <p className="text-slate-600 mb-6">
+                  This New York State approved Point and Insurance Reduction Program (PIRP) course 
+                  will help you become a safer driver while reducing points on your license and 
+                  lowering your insurance premiums.
+                </p>
+                <div className="grid md:grid-cols-3 gap-4 text-center">
+                  <div className="bg-white p-4 rounded-lg shadow">
+                    <div className="text-2xl font-bold text-blue-600 mb-2">4</div>
+                    <div className="text-sm text-slate-600">Points Reduced</div>
+                  </div>
+                  <div className="bg-white p-4 rounded-lg shadow">
+                    <div className="text-2xl font-bold text-green-600 mb-2">10%</div>
+                    <div className="text-sm text-slate-600">Insurance Discount</div>
+                  </div>
+                  <div className="bg-white p-4 rounded-lg shadow">
+                    <div className="text-2xl font-bold text-purple-600 mb-2">5.5</div>
+                    <div className="text-sm text-slate-600">Hours of Content</div>
+                  </div>
+                </div>
+                <p className="text-sm text-slate-500 mt-4">
+                  Select a module from the sidebar to begin your course.
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+        
+        <Toaster />
       </div>
-      
-      <Toaster />
-    </div>
+    </AuthWrapper>
   );
 }
 
