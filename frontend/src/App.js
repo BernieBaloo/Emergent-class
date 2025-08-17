@@ -72,6 +72,10 @@ function App() {
       title: "Welcome!",
       description: "You can now start your defensive driving course.",
     });
+    // Trigger course data reload after authentication
+    setTimeout(() => {
+      refreshCourse();
+    }, 200);
   };
 
   const handleLogout = () => {
