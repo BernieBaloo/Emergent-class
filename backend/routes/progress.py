@@ -143,9 +143,9 @@ async def submit_quiz(
         module_progress.completedAt = datetime.utcnow()
     
     # Save to database
-    await db.user_progress.replace_one(
+    await db.user_progress.update_one(
         {"userId": ObjectId(current_user_id)},
-        progress.dict(by_alias=True),
+        {"$set": progress.dict(by_alias=True, exclude={"id"})},
         upsert=True
     )
     
