@@ -175,6 +175,22 @@ function App() {
   const allModulesCompleted = modules.every(module => module.completed);
   const currentModuleData = modules.find(module => module.id === currentModule);
 
+  // Show certificate if course is completed
+  if (courseCompleted) {
+    return (
+      <div className="min-h-screen bg-slate-100">
+        <Certificate
+          studentName={studentName}
+          completionDate={new Date()}
+          courseHours="5.5"
+          onDownload={handleDownloadCertificate}
+          onNewCourse={handleNewCourse}
+        />
+        <Toaster />
+      </div>
+    );
+  }
+
   return (
     <div className="flex h-screen bg-slate-100">
       <Sidebar
@@ -182,14 +198,18 @@ function App() {
         currentModule={currentModule}
         onModuleSelect={handleModuleSelect}
         progress={calculateProgress()}
-        finalExamUnlocked={allModulesCompleted}
+        finalExamUnlocked={allModulesCompleted && meetsTimeRequirement()}
       />
       
       <div className="flex-1 flex flex-col">
-        {showFinalExam ? (
+        {showCompliance ? (
+          <div className="flex-1 overflow-y-auto bg-white">
+            <ComplianceInfo />
+          </div>
+        ) : showFinalExam ? (
           <Quiz
             questions={finalExam.questions}
-            moduleTitle="Final Assessment"
+            moduleTitle="Final Assessment - PIRP"
             onComplete={handleFinalExamComplete}
             onBack={() => setShowFinalExam(false)}
             isFinalExam={true}
@@ -203,11 +223,30 @@ function App() {
           />
         ) : (
           <div className="flex-1 flex items-center justify-center">
-            <div className="text-center">
-              <h2 className="text-2xl font-bold text-slate-800 mb-4">
-                Welcome to NY Defensive Driving Course
+            <div className="text-center max-w-2xl mx-auto p-8">
+              <h2 className="text-3xl font-bold text-slate-800 mb-4">
+                Welcome to NYS PIRP Defensive Driving Course
               </h2>
-              <p className="text-slate-600">
+              <p className="text-slate-600 mb-6">
+                This New York State approved Point and Insurance Reduction Program (PIRP) course 
+                will help you become a safer driver while reducing points on your license and 
+                lowering your insurance premiums.
+              </p>
+              <div className="grid md:grid-cols-3 gap-4 text-center">
+                <div className="bg-white p-4 rounded-lg shadow">
+                  <div className="text-2xl font-bold text-blue-600 mb-2">4</div>
+                  <div className="text-sm text-slate-600">Points Reduced</div>
+                </div>
+                <div className="bg-white p-4 rounded-lg shadow">
+                  <div className="text-2xl font-bold text-green-600 mb-2">10%</div>
+                  <div className="text-sm text-slate-600">Insurance Discount</div>
+                </div>
+                <div className="bg-white p-4 rounded-lg shadow">
+                  <div className="text-2xl font-bold text-purple-600 mb-2">5.5</div>
+                  <div className="text-sm text-slate-600">Hours of Content</div>
+                </div>
+              </div>
+              <p className="text-sm text-slate-500 mt-4">
                 Select a module from the sidebar to begin your course.
               </p>
             </div>
