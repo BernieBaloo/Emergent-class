@@ -13,7 +13,9 @@ function App() {
   const [modules, setModules] = useState([]);
   const [currentModule, setCurrentModule] = useState(1);
   const [showFinalExam, setShowFinalExam] = useState(false);
+  const [showCompliance, setShowCompliance] = useState(false);
   const [courseCompleted, setCourseCompleted] = useState(false);
+  const [studentName, setStudentName] = useState('');
   const { toast } = useToast();
 
   // Load data from localStorage on component mount
