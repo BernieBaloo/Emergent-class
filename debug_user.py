@@ -16,9 +16,11 @@ BACKEND_URL = os.getenv('REACT_APP_BACKEND_URL', 'https://ny-safe-driver.preview
 API_BASE_URL = f"{BACKEND_URL}/api"
 
 def test_user_profile():
+    import uuid
+    unique_id = str(uuid.uuid4())[:8]
     # First register a user
     user_data = {
-        "email": "debug.user@email.com",
+        "email": f"debug.user.{unique_id}@email.com",
         "password": "SecurePass123!",
         "firstName": "Debug",
         "lastName": "User",
