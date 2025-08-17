@@ -343,10 +343,7 @@ COURSE_MODULES = [
     {
         "id": 5,
         "title": "Crash Dynamics and Safety Equipment",
-        "duration": 50,
-        "completed": False,
-        "timeSpent": 0,
-        "required": True,
+        "duration": 40,  # Minimum time required for this module,
         "readingTime": 25,
         "videoTime": 15,
         "chartTime": 10,
