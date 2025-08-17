@@ -134,6 +134,39 @@ function App() {
     return (completedModules / modules.length) * 100;
   };
 
+  const getTotalTimeSpent = () => {
+    return modules.reduce((acc, module) => acc + module.timeSpent, 0);
+  };
+
+  const meetsTimeRequirement = () => {
+    return getTotalTimeSpent() >= courseRequirements.minimumTime;
+  };
+
+  const handleDownloadCertificate = () => {
+    // In a real app, this would generate and download a PDF certificate
+    toast({
+      title: "Certificate Downloaded",
+      description: "Your PIRP certificate has been saved to your downloads folder.",
+    });
+  };
+
+  const handleNewCourse = () => {
+    // Reset course data for a new student
+    if (confirm("Are you sure you want to start a new course? This will reset all progress.")) {
+      localStorage.clear();
+      setModules(courseModules);
+      setCurrentModule(1);
+      setCourseCompleted(false);
+      setStudentName('');
+      setShowFinalExam(false);
+      setShowCompliance(false);
+      toast({
+        title: "Course Reset",
+        description: "Starting fresh course for new student.",
+      });
+    }
+  };
+
   const allModulesCompleted = modules.every(module => module.completed);
   const currentModuleData = modules.find(module => module.id === currentModule);
 
