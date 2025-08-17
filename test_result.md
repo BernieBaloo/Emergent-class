@@ -233,6 +233,8 @@ metadata:
 test_plan:
   current_focus:
     - "Progress Tracking and Time Validation"
+    - "IPIRP Compliance Validation API"
+    - "Updated Course Data with Word Count Fixes"
   stuck_tasks:
     - "Progress Tracking and Time Validation"
   test_all: false
