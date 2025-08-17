@@ -415,7 +415,7 @@ COURSE_MODULES = [
     {
         "id": 6,
         "title": "Defensive Driving Techniques",
-        "duration": 55,
+        "duration": 40,  # Minimum time required for this module
         "completed": False,
         "timeSpent": 0,
         "required": True,
