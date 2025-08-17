@@ -1,0 +1,140 @@
+[
+  {
+    "test": "API Health Check",
+    "success": true,
+    "details": "API is accessible: NYS PIRP Defensive Driving Course API",
+    "timestamp": "2025-08-17T18:22:32.165100"
+  },
+  {
+    "test": "User Registration (Valid)",
+    "success": false,
+    "details": "Exception: Expecting value: line 1 column 1 (char 0)",
+    "timestamp": "2025-08-17T18:22:32.752555"
+  },
+  {
+    "test": "Age Validation (Under 18)",
+    "success": false,
+    "details": "Should have returned 400, got 500",
+    "timestamp": "2025-08-17T18:22:33.266968"
+  },
+  {
+    "test": "Duplicate Registration",
+    "success": false,
+    "details": "Should have returned 400, got 500",
+    "timestamp": "2025-08-17T18:22:33.777693"
+  },
+  {
+    "test": "User Login (Valid)",
+    "success": false,
+    "details": "Login failed with status 401: Invalid email or password",
+    "timestamp": "2025-08-17T18:22:34.287367"
+  },
+  {
+    "test": "User Login (Invalid)",
+    "success": true,
+    "details": "Correctly rejected invalid credentials",
+    "timestamp": "2025-08-17T18:22:34.797034"
+  },
+  {
+    "test": "Get User Profile",
+    "success": false,
+    "details": "Failed with status 403: Not authenticated",
+    "timestamp": "2025-08-17T18:22:35.304301"
+  },
+  {
+    "test": "Get User Profile (Unauthorized)",
+    "success": true,
+    "details": "Correctly rejected unauthorized request",
+    "timestamp": "2025-08-17T18:22:35.813045"
+  },
+  {
+    "test": "Get Course Modules",
+    "success": true,
+    "details": "Retrieved 8 course modules",
+    "timestamp": "2025-08-17T18:22:36.321104"
+  },
+  {
+    "test": "Get Final Exam",
+    "success": true,
+    "details": "Retrieved final exam with 15 questions",
+    "timestamp": "2025-08-17T18:22:36.828506"
+  },
+  {
+    "test": "Get Course Requirements",
+    "success": true,
+    "details": "Retrieved course requirements: 320 minutes minimum",
+    "timestamp": "2025-08-17T18:22:37.335888"
+  },
+  {
+    "test": "Get Module Quiz",
+    "success": true,
+    "details": "Retrieved quiz for module 1 with 3 questions",
+    "timestamp": "2025-08-17T18:22:37.843767"
+  },
+  {
+    "test": "Get Module Quiz (Invalid)",
+    "success": true,
+    "details": "Correctly returned 404 for invalid module ID",
+    "timestamp": "2025-08-17T18:22:38.351580"
+  },
+  {
+    "test": "Get User Progress",
+    "success": false,
+    "details": "Failed with status 403: Not authenticated",
+    "timestamp": "2025-08-17T18:22:38.859902"
+  },
+  {
+    "test": "Update Time Spent",
+    "success": false,
+    "details": "Failed with status 403: Not authenticated",
+    "timestamp": "2025-08-17T18:22:39.366817"
+  },
+  {
+    "test": "Submit Quiz (Passing)",
+    "success": false,
+    "details": "Failed with status 403: Not authenticated",
+    "timestamp": "2025-08-17T18:22:39.874081"
+  },
+  {
+    "test": "Submit Quiz (Failing)",
+    "success": false,
+    "details": "Failed with status 403: Not authenticated",
+    "timestamp": "2025-08-17T18:22:40.380644"
+  },
+  {
+    "test": "Complete All Modules",
+    "success": false,
+    "details": "Failed to complete module 3",
+    "timestamp": "2025-08-17T18:22:40.894516"
+  },
+  {
+    "test": "Submit Final Exam (Passing)",
+    "success": false,
+    "details": "Failed with status 403: Not authenticated",
+    "timestamp": "2025-08-17T18:22:41.403142"
+  },
+  {
+    "test": "Get Certificate",
+    "success": false,
+    "details": "Failed with status 403: Not authenticated",
+    "timestamp": "2025-08-17T18:22:41.910850"
+  },
+  {
+    "test": "Download Certificate",
+    "success": false,
+    "details": "No certificate ID available",
+    "timestamp": "2025-08-17T18:22:42.410995"
+  },
+  {
+    "test": "Verify Certificate (Valid)",
+    "success": false,
+    "details": "No certificate ID available",
+    "timestamp": "2025-08-17T18:22:42.911132"
+  },
+  {
+    "test": "Verify Certificate (Invalid)",
+    "success": true,
+    "details": "Correctly identified invalid certificate",
+    "timestamp": "2025-08-17T18:22:43.419842"
+  }
+]
