@@ -11,7 +11,7 @@ from models.progress import (
 )
 from models.certificate import Certificate
 from auth import get_current_user_id
-from server import get_database
+from database import get_database
 from data.course_data import COURSE_MODULES, FINAL_EXAM
 
 router = APIRouter(prefix="/user", tags=["user progress"])
