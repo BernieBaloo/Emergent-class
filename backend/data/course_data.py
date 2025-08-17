@@ -331,30 +331,56 @@ COURSE_MODULES = [
     {
         "id": 5,
         "title": "Crash Dynamics and Safety Equipment",
-        "duration": 35,
+        "duration": 50,
         "completed": False,
         "timeSpent": 0,
         "required": True,
+        "readingTime": 25,
+        "videoTime": 15,
+        "chartTime": 10,
         "content": {
             "sections": [
                 {
-                    "title": "Understanding Crash Forces",
-                    "content": "In a crash, vehicles and occupants experience tremendous forces. A 30 mph crash generates forces equivalent to falling from a 3-story building. Newton's First Law explains that objects in motion stay in motion - without seat belts, occupants continue moving at the vehicle's pre-crash speed until they hit something inside the vehicle."
+                    "title": "Understanding Vehicle Crash Forces and Physics",
+                    "content": "When vehicles crash, occupants experience tremendous forces governed by basic physics principles that can cause severe injury or death. Newton's First Law of Motion explains that objects in motion tend to stay in motion until acted upon by an outside force. In a crash at just 30 mph, the force generated is equivalent to falling from a three-story building, creating impacts that the human body cannot survive without proper protection. During a frontal crash, the vehicle begins to decelerate rapidly while unrestrained occupants continue moving forward at the vehicle's original speed until they collide with the interior surfaces such as the steering wheel, dashboard, or windshield. The severity of injuries depends on the speed at impact, the rate of deceleration, the surface struck, and whether safety equipment was properly used. Even in relatively minor crashes at 15 mph, unrestrained occupants can suffer serious injuries from striking hard interior surfaces. Understanding these forces helps explain why safety equipment is so critical and why even minor crashes can result in serious injuries when safety systems are not used properly.",
+                    "wordCount": 170,
+                    "readingTimeSeconds": 46
                 },
                 {
-                    "title": "Seat Belt Laws and Effectiveness",
-                    "content": "New York requires all occupants to wear seat belts. Front seat occupants must be buckled, and children under 16 must be restrained regardless of seating position. Seat belts reduce death risk by 45% and serious injury risk by 50% for front-seat passengers. Proper seat belt use requires the lap belt across hips and shoulder belt across chest."
+                    "title": "New York Seat Belt Laws and Effectiveness Data",
+                    "content": "New York requires all motor vehicle occupants to wear seat belts regardless of age or seating position, with specific requirements varying by age group. Front seat occupants of any age must be properly restrained, while passengers under 16 must be restrained regardless of their seating position in the vehicle. Seat belt effectiveness statistics are compelling: properly worn seat belts reduce the risk of death by 45% and the risk of serious injury by 50% for front-seat passengers in passenger vehicles. For pickup truck occupants, seat belts reduce the risk of death by 60% and serious injury by 65%. Proper seat belt positioning requires the lap belt to lie across the hips and pelvis, not across the stomach, and the shoulder belt should cross the chest and shoulder, not the neck or face. The belt should be snug but comfortable, without any slack that would allow forward movement during a crash. Pregnant women should wear seat belts with the lap portion below the abdomen and the shoulder belt between the breasts and to the side of the uterus. Even with airbags present, seat belts remain essential as airbags are designed to work in conjunction with, not replace, proper seat belt use.",
+                    "wordCount": 185,
+                    "readingTimeSeconds": 50
                 },
                 {
-                    "title": "Airbag Systems and Safety",
-                    "content": "Airbags are supplemental restraint systems designed to work with seat belts, not replace them. They deploy at speeds of 200+ mph and can cause injury if occupants are too close. Proper seating position maintains 10+ inches between chest and steering wheel. Children under 13 should ride in back seats due to airbag deployment forces."
+                    "title": "Airbag Systems: Function and Safety Considerations",
+                    "content": "Modern vehicles are equipped with sophisticated airbag systems designed as supplemental restraint systems that work in conjunction with seat belts, not as replacements for them. Frontal airbags deploy in moderate to severe frontal or near-frontal crashes at speeds typically above 10-15 mph, inflating in as little as 20-30 milliseconds at speeds exceeding 200 mph. Side-impact airbags protect against side crashes and rollovers, while curtain airbags provide head protection and help keep occupants inside the vehicle during rollover crashes. Proper seating position is crucial for airbag safety: drivers should sit at least 10 inches from the steering wheel center, passengers should sit with their back against the seat and feet on the floor, and seats should be adjusted to allow comfortable reach of pedals and steering wheel without compromising the 10-inch rule. Airbags can cause serious injuries or death if occupants are too close during deployment, which is why children under 13 should always ride in the back seat where they are safer from airbag deployment forces. Never place rear-facing infant seats in the front seat of vehicles with passenger airbags, as the airbag deployment can cause fatal injuries to infants.",
+                    "wordCount": 195,
+                    "readingTimeSeconds": 52
                 },
                 {
-                    "title": "Child Passenger Safety",
-                    "content": "New York law requires children under 8 to be in appropriate car seats or booster seats. Rear-facing seats are required until age 2 or until they reach the seat's weight/height limits. Booster seats are used until children are 4'9\" tall or 8 years old. The back seat is safest for children under 13."
+                    "title": "Child Passenger Safety and Restraint Requirements",
+                    "content": "New York law mandates specific child restraint requirements based on age, weight, and height to ensure optimal protection during crashes. Children under age 2 must ride in rear-facing car seats until they reach the maximum weight or height limit allowed by the car seat manufacturer, as rear-facing seats provide the best protection for infants' developing neck and spine. Children ages 2-4 should use forward-facing car seats with harnesses until they reach the maximum weight or height limit for their seat. Children ages 4-8 who have outgrown their forward-facing seats should use booster seats until they are at least 4 feet 9 inches tall or 8 years old. Children over age 8 or taller than 4'9\" can use adult seat belts if the belt fits properly across their lap and shoulder. The back seat is the safest location for all children under age 13 due to airbag risks and crash protection dynamics. Proper installation is critical - studies show that up to 80% of car seats are installed incorrectly, significantly reducing their effectiveness. Parents should have their installations checked by certified technicians and replace car seats after any moderate or severe crash, even if no damage is visible.",
+                    "wordCount": 200,
+                    "readingTimeSeconds": 54
                 }
             ]
         },
+        "videos": [
+            {
+                "id": "crash-test-video",
+                "title": "Vehicle Crash Testing and Safety Equipment",
+                "duration": 280,
+                "description": "Slow-motion crash tests showing safety equipment effectiveness"
+            }
+        ],
+        "charts": [
+            {
+                "id": "seatbelt-stats",
+                "title": "Seat Belt Effectiveness Statistics",
+                "minViewTime": 30
+            }
+        ],
         "quiz": {
             "questions": [
                 {
@@ -366,7 +392,7 @@ COURSE_MODULES = [
                 },
                 {
                     "id": 2,
-                    "question": "At what age can children ride in the front seat safely?",
+                    "question": "At what age can children safely ride in the front seat?",
                     "options": ["10 years old", "12 years old", "13 years old", "16 years old"],
                     "correctAnswer": 2,
                     "explanation": "Children should ride in the back seat until at least age 13 due to airbag deployment forces."
@@ -377,30 +403,56 @@ COURSE_MODULES = [
     {
         "id": 6,
         "title": "Defensive Driving Techniques",
-        "duration": 40,
+        "duration": 55,
         "completed": False,
         "timeSpent": 0,
         "required": True,
+        "readingTime": 30,
+        "videoTime": 15,
+        "chartTime": 10,
         "content": {
             "sections": [
                 {
                     "title": "The Smith System of Defensive Driving",
-                    "content": "The Smith System includes five key principles: 1) Aim high in steering (look 12-15 seconds ahead), 2) Get the big picture (scan constantly), 3) Keep your eyes moving (check mirrors every 5-8 seconds), 4) Leave yourself an out (maintain escape routes), and 5) Make sure they see you (use signals, lights, and positioning)."
+                    "content": "The Smith System provides a comprehensive framework for defensive driving based on five fundamental principles proven to reduce crashes when properly applied. The first principle, 'Aim High in Steering,' requires drivers to look 12-15 seconds ahead rather than focusing on the vehicle immediately in front, allowing early identification of potential hazards and more time to react safely. The second principle, 'Get the Big Picture,' emphasizes maintaining awareness of the entire driving environment including vehicles, pedestrians, road conditions, weather, and traffic patterns that could affect safety. The third principle, 'Keep Your Eyes Moving,' involves systematic scanning of mirrors every 5-8 seconds, checking blind spots before lane changes, and continuously monitoring the driving environment rather than staring fixedly ahead. The fourth principle, 'Leave Yourself an Out,' means maintaining escape routes and avoiding boxing yourself in with other vehicles, always having a plan for emergency evasion if necessary. The fifth principle, 'Make Sure They See You,' requires proper use of signals, headlights, horn, and vehicle positioning to ensure visibility to other road users and clear communication of driving intentions.",
+                    "wordCount": 180,
+                    "readingTimeSeconds": 48
                 },
                 {
-                    "title": "Following Distance and Space Management",
-                    "content": "Use the 3-second rule in ideal conditions: pick a fixed object ahead, count seconds from when the lead vehicle passes it until you pass it. Increase to 4-6 seconds in adverse conditions. Maintain larger following distances behind motorcycles, large trucks, and vehicles carrying hazardous materials. Never follow in blind spots."
+                    "title": "Following Distance and Space Management Principles",
+                    "content": "Proper following distance is one of the most critical defensive driving skills, providing time to react to sudden changes in traffic conditions. The basic 3-second rule applies in ideal conditions: select a fixed object ahead, count the seconds from when the lead vehicle passes it until your vehicle passes the same point, maintaining at least 3 seconds between vehicles. However, conditions often require increased following distances: 4-6 seconds in adverse weather including rain, snow, fog, or ice, 4-6 seconds when following motorcycles which can stop more quickly than cars, 6-8 seconds when following large trucks or buses which can block your view and require more stopping distance, and additional distance when visibility is reduced or road conditions are poor. Following distance should also increase based on vehicle condition, tire condition, brake effectiveness, and driver condition including fatigue or impairment. Tailgating is not only dangerous but also ineffective - it rarely saves significant time while dramatically increasing crash risk and stress levels. Maintaining proper following distance also improves fuel economy by reducing unnecessary braking and acceleration cycles.",
+                    "wordCount": 175,
+                    "readingTimeSeconds": 47
                 },
                 {
-                    "title": "Scanning and Hazard Recognition",
-                    "content": "Effective scanning involves systematic observation of the driving environment. Check mirrors every 5-8 seconds, scan intersections before entering, watch for pedestrians and cyclists, and identify potential conflicts early. Develop a 360-degree awareness by regularly checking all directions, not just straight ahead."
+                    "title": "Advanced Scanning and Hazard Recognition Techniques",
+                    "content": "Effective defensive driving requires systematic and continuous observation of the driving environment to identify potential hazards before they become immediate threats. Develop a systematic scanning pattern that includes checking mirrors every 5-8 seconds, scanning intersections thoroughly before entering even on green lights, watching for pedestrians and cyclists who may not be easily visible, identifying aggressive or impaired drivers through erratic behavior patterns, monitoring road and weather conditions that could affect traction or visibility, and observing traffic patterns that might indicate problems ahead such as vehicles changing lanes or brake lights in the distance. Learn to recognize common hazard patterns including vehicles preparing to change lanes without signaling, pedestrians who appear distracted or may enter the roadway, intersections where visibility is limited by parked cars or vegetation, construction zones with changing traffic patterns, and school zones where children may be present. Maintain 360-degree awareness by regularly checking all directions, not just straight ahead, and develop the ability to predict what other road users might do based on their positioning, speed, and apparent intentions.",
+                    "wordCount": 185,
+                    "readingTimeSeconds": 50
                 },
                 {
-                    "title": "Speed Management and Control",
-                    "content": "Posted speed limits are maximum speeds for ideal conditions. Adjust speed for weather, traffic, visibility, and road conditions. Use the 'speed that kills' concept - even small speed increases dramatically affect crash severity. In wet conditions, reduce speed by 5-10 mph; in snow/ice, reduce by 15-20 mph or more."
+                    "title": "Speed Management and Environmental Adaptation",
+                    "content": "Posted speed limits represent maximum safe speeds under ideal conditions, but defensive drivers must adjust their speed based on actual conditions to maintain safety margins. Reduce speed by 5-10 mph in wet conditions as stopping distances can increase by 50% or more on wet pavement, by 15-25 mph in snow and ice conditions where stopping distances can triple or quadruple, and in fog or other limited visibility conditions where you cannot see potential hazards in time to react safely. Speed should also be reduced in heavy traffic where sudden stops are more likely, in construction zones where lanes may be narrow and workers may be present, around schools where children may unexpectedly enter the roadway, and in residential areas where driveways and side streets create additional conflict points. Remember that even small increases in speed dramatically affect crash severity - a crash at 35 mph is twice as severe as one at 25 mph, while a crash at 45 mph is four times as severe. The 'speed that kills' concept emphasizes that the difference between a survivable crash and a fatal one often comes down to just a few mph of impact speed.",
+                    "wordCount": 190,
+                    "readingTimeSeconds": 51
                 }
             ]
         },
+        "videos": [
+            {
+                "id": "smith-system-video",
+                "title": "The Smith System in Practice",
+                "duration": 240,
+                "description": "Real-world application of defensive driving techniques"
+            }
+        ],
+        "charts": [
+            {
+                "id": "following-distance",
+                "title": "Recommended Following Distance by Condition",
+                "minViewTime": 35
+            }
+        ],
         "quiz": {
             "questions": [
                 {
@@ -423,30 +475,49 @@ COURSE_MODULES = [
     {
         "id": 7,
         "title": "Vehicle Emergencies and Sharing the Road",
-        "duration": 40,
+        "duration": 50,
         "completed": False,
         "timeSpent": 0,
         "required": True,
+        "readingTime": 25,
+        "videoTime": 15,
+        "chartTime": 10,
         "content": {
             "sections": [
                 {
-                    "title": "Handling Vehicle Emergencies",
-                    "content": "Common vehicle emergencies include tire blowouts, brake failure, steering problems, and engine trouble. For tire blowouts: grip steering wheel firmly, don't brake suddenly, gradually slow down, and steer to a safe location. For brake failure: pump brakes, use parking brake gradually, downshift if possible, and use horn to warn others."
+                    "title": "Managing Common Vehicle Emergency Situations",
+                    "content": "Vehicle emergencies require quick thinking and proper responses to minimize danger to yourself and other road users. Tire blowouts are among the most common and dangerous emergencies: grip the steering wheel firmly with both hands, resist the urge to brake suddenly which can cause loss of control, gradually reduce speed by easing off the accelerator, steer straight ahead or gently toward the right shoulder, and once speed is significantly reduced, brake gradually to a complete stop in a safe location. Brake failure requires immediate action: pump the brake pedal rapidly to build pressure in the system, shift to a lower gear if driving a manual transmission, gradually apply the parking brake while holding the release button to prevent locking, look for a safe place to stop such as an uphill area or open field, and use your horn to warn other drivers. Steering problems demand careful control: reduce speed immediately, grip the wheel firmly, steer as straight as possible, avoid sudden movements that could cause rollover, and get to the shoulder safely. Engine problems may require stopping quickly: turn on hazard lights immediately, steer to the shoulder or safe area, turn off the ignition if the engine is overheating or making unusual noises, and exit the vehicle away from traffic if it's safe to do so.",
+                    "wordCount": 200,
+                    "readingTimeSeconds": 54
                 },
                 {
-                    "title": "Sharing the Road with Large Trucks",
-                    "content": "Large trucks have significant blind spots (No-Zones): directly in front, behind, and on both sides. Never linger in these areas. Trucks need more time and distance to stop - a loaded truck needs 40% more distance than cars. When passing, ensure you can see the truck driver in your mirror before changing lanes."
+                    "title": "Sharing the Road Safely with Large Commercial Vehicles",
+                    "content": "Large trucks and buses present unique challenges and safety considerations that require special awareness and defensive driving techniques. Commercial vehicles have significant blind spots called 'No-Zones' that extend directly in front for approximately 20 feet, behind for up to 200 feet, and along both sides where cars can disappear from the driver's view. Never linger in these blind spots and always ensure you can see the truck driver's face in their side mirror before assuming they can see you. Trucks require substantially more time and distance to stop than passenger cars - a loaded tractor-trailer traveling at 65 mph needs approximately 525 feet to stop compared to 316 feet for a passenger car, meaning trucks need about 40% more stopping distance. When passing trucks, complete the maneuver quickly but safely, ensure you can see the entire truck in your rear-view mirror before changing lanes back, and never cut closely in front of trucks as they cannot stop quickly. Be patient with trucks making wide right turns, which may require swinging left initially to avoid hitting curbs or pedestrians. In construction zones or narrow lanes, give trucks extra space as they may not be able to maintain lane position due to vehicle width restrictions.",
+                    "wordCount": 195,
+                    "readingTimeSeconds": 52
                 },
                 {
-                    "title": "Motorcycle and Bicycle Safety",
-                    "content": "Motorcycles are harder to see due to their size. Always check blind spots before changing lanes or turning. Motorcycles can stop more quickly than cars. Give motorcycles full lane width - they need space to maneuver. When following motorcycles, use a 4-second following distance. Be especially cautious at intersections."
+                    "title": "Motorcycle and Bicycle Safety Awareness",
+                    "content": "Motorcycles and bicycles are much smaller and less visible than cars, making them particularly vulnerable in traffic situations. Motorcycles can accelerate and stop more quickly than cars, and their narrow profile makes them difficult to see, especially in blind spots, at intersections, and when emerging from behind larger vehicles. Always check blind spots thoroughly before changing lanes, as motorcycles can easily be hidden in areas where cars would be visible. Give motorcycles the full width of their lane and maintain a 4-second following distance, as they may need to brake or maneuver suddenly to avoid road hazards that wouldn't affect cars. Be especially cautious at intersections where most motorcycle crashes occur, taking extra time to look for motorcycles before turning or proceeding through intersections. Bicycles have the same legal rights as motor vehicles in most situations but travel at much slower speeds and may behave unpredictably. Maintain at least 3 feet of clearance when passing cyclists, check for bike lanes before turning or parking, and be aware that cyclists may need to move into traffic lanes to avoid parked cars, debris, or poor road conditions. Both motorcyclists and cyclists may be difficult to see in adverse weather conditions, during dawn and dusk hours, and in heavy traffic situations.",
+                    "wordCount": 200,
+                    "readingTimeSeconds": 54
                 },
                 {
-                    "title": "Pedestrian and School Bus Safety",
-                    "content": "Pedestrians have right-of-way in crosswalks and at intersections. Yield to pedestrians when turning, even on green lights. School bus laws require stopping when red lights flash and stop arm extends - you must stop at least 20 feet away. Never pass a school bus with flashing red lights from either direction on undivided roads."
+                    "title": "Pedestrian Safety and School Bus Laws",
+                    "content": "Pedestrians have legal right-of-way in marked and unmarked crosswalks at intersections, and drivers must yield to pedestrians who are crossing legally even if it means stopping mid-block or at green lights when turning. Always yield to pedestrians when turning, regardless of the traffic signal color, and be especially vigilant in school zones, residential areas, shopping districts, and areas with high pedestrian traffic. Look for pedestrians who may be difficult to see including children who are shorter and may dart into traffic unexpectedly, elderly pedestrians who may move slowly or have difficulty judging traffic speeds, disabled pedestrians who may need additional time to cross, and pedestrians wearing dark clothing or using mobility aids. School bus safety laws are strictly enforced in New York: when a school bus displays flashing red lights and extends its stop arm, all traffic must stop at least 20 feet away in both directions on undivided roads, and traffic traveling in the same direction must stop on divided highways. Never pass a school bus with flashing red lights from either direction on undivided roads, and remain stopped until the red lights stop flashing and the stop arm is retracted. Violations carry severe penalties including fines up to $400, 5 points on your license, and possible license suspension.",
+                    "wordCount": 200,
+                    "readingTimeSeconds": 54
                 }
             ]
         },
+        "videos": [
+            {
+                "id": "emergency-response-video",
+                "title": "Vehicle Emergency Procedures", 
+                "duration": 200,
+                "description": "Step-by-step emergency response techniques"
+            }
+        ],
         "quiz": {
             "questions": [
                 {
@@ -469,30 +540,56 @@ COURSE_MODULES = [
     {
         "id": 8,
         "title": "New York Traffic Laws and Regulations",
-        "duration": 45,
+        "duration": 60,
         "completed": False,
         "timeSpent": 0,
         "required": True,
+        "readingTime": 35,
+        "videoTime": 15,
+        "chartTime": 10,
         "content": {
             "sections": [
                 {
-                    "title": "Speed Limits and Zones",
-                    "content": "New York speed limits: 25 mph in school zones when children are present, 30 mph in business districts, 55 mph on highways unless posted otherwise, and up to 65 mph on certain interstate highways. Speed limits may be reduced for construction zones, and fines are doubled in work zones when workers are present."
+                    "title": "Speed Limits and Enforcement Throughout New York State",
+                    "content": "New York State has established comprehensive speed limit regulations that vary based on area type, road classification, and specific local conditions. In school zones, the speed limit is 25 mph when children are present, typically during school hours and when signs are posted or lights are flashing, with violations carrying doubled fines and potential license suspension for excessive speeds. Business and residential districts have a default speed limit of 30 mph unless otherwise posted, reflecting the higher pedestrian activity and frequent intersections in these areas. State highways typically have speed limits of 55 mph unless specifically posted otherwise, while certain interstate highways have speed limits up to 65 mph in rural areas where traffic density and access points allow for higher safe speeds. Construction zones present special speed regulations with reduced limits when workers are present, and fines are automatically doubled in active work zones to protect construction personnel. Local municipalities may establish different speed limits within their jurisdiction, and many areas use variable speed limits that change based on time of day, weather conditions, or traffic volume. Enforcement methods include traditional patrol officers, aircraft speed detection, automated speed cameras in certain areas, and photo radar systems that can issue tickets without officer presence.",
+                    "wordCount": 190,
+                    "readingTimeSeconds": 51
                 },
                 {
-                    "title": "Right-of-Way Rules",
-                    "content": "At uncontrolled intersections, yield to traffic from the right. When turning left, yield to oncoming traffic and pedestrians. At four-way stops, the first vehicle to stop has right-of-way; if simultaneous, the vehicle on the right goes first. Always yield to emergency vehicles, pedestrians in crosswalks, and school buses."
+                    "title": "Right-of-Way Rules and Intersection Safety",
+                    "content": "Understanding and following right-of-way rules prevents confusion and crashes at intersections and other conflict points. At uncontrolled intersections where no signs or signals are present, drivers must yield to traffic approaching from the right, and all drivers must use extra caution and reduce speed when approaching these intersections. When turning left at any intersection, drivers must yield to oncoming traffic and pedestrians crossing legally, waiting for a safe gap in traffic before completing the turn even if this means waiting through multiple signal cycles. At four-way stop signs, the first vehicle to come to a complete stop has the right-of-way, but if two vehicles arrive simultaneously, the vehicle on the right proceeds first. Emergency vehicles with activated lights and sirens always have absolute right-of-way, requiring all traffic to safely pull to the right side of the road and stop until the emergency vehicle passes. Pedestrians have right-of-way in marked and unmarked crosswalks at intersections, and drivers turning right or left must yield to pedestrians who are crossing legally. School buses with flashing red lights and extended stop arms have absolute right-of-way, with severe penalties for violations. Funeral processions have right-of-way when properly identified with headlights, flags, or escort vehicles, and interrupting a funeral procession is both illegal and disrespectful.",
+                    "wordCount": 200,
+                    "readingTimeSeconds": 54
                 },
                 {
-                    "title": "Traffic Signals and Signs",
-                    "content": "Red means stop completely before the stop line or crosswalk. Yellow means prepare to stop if safe to do so. Green means proceed when safe, but yield to pedestrians and vehicles already in the intersection. Right turns on red are permitted after a complete stop unless posted otherwise. Always yield to pedestrians when turning."
+                    "title": "Traffic Signals, Signs, and Pavement Markings",
+                    "content": "Traffic control devices provide essential information and instructions that drivers must understand and obey to maintain traffic flow and safety. Red traffic signals require a complete stop before the stop line, crosswalk, or intersection, and drivers must remain stopped until the signal turns green, with right turns on red permitted only after a complete stop unless specifically prohibited by signage. Yellow signals indicate that the red signal is about to appear and drivers should prepare to stop if they can do so safely, but should not slam on brakes or speed up to beat the light. Green signals mean proceed when safe, but drivers must still yield to pedestrians in crosswalks and vehicles already legally in the intersection. Flashing red lights function as stop signs requiring a complete stop before proceeding when safe, while flashing yellow lights require caution and reduced speed but not a complete stop. Stop signs require a complete stop with the front of the vehicle behind the stop line or crosswalk, not just slowing down or rolling through. Yield signs require drivers to slow down and prepare to stop if necessary to avoid conflicts with other traffic or pedestrians. Pavement markings including solid and broken lines, arrows, symbols, and words provide guidance for lane usage, passing zones, and turning movements, with solid lines indicating no passing and broken lines indicating passing is permitted when safe.",
+                    "wordCount": 200,
+                    "readingTimeSeconds": 54
                 },
                 {
-                    "title": "Parking and Standing Regulations",
-                    "content": "New York prohibits parking within 15 feet of fire hydrants, 20 feet of crosswalks, 30 feet of stop signs or traffic signals, and 50 feet of railroad crossings. Double parking, parking in bike lanes, and blocking driveways are illegal. NYC has additional restrictions including alternate side parking and commercial vehicle regulations."
+                    "title": "Parking Regulations and Prohibited Areas",
+                    "content": "New York State parking regulations are designed to maintain traffic flow, ensure emergency vehicle access, and protect pedestrian safety in various environments. Drivers are prohibited from parking within 15 feet of fire hydrants to ensure emergency vehicle access for firefighting operations, within 20 feet of crosswalks to maintain pedestrian visibility and safety, within 30 feet of stop signs or traffic signals to preserve sight lines for traffic control, and within 50 feet of railroad crossings to prevent interference with train operations. Double parking, which involves parking alongside legally parked vehicles in travel lanes, is illegal and creates dangerous conditions for traffic flow. Parking in bicycle lanes blocks designated cycling infrastructure and forces cyclists into traffic lanes, creating hazardous conditions. Blocking driveways prevents property owners from accessing their property and may result in towing at the owner's expense. New York City has additional complex parking regulations including alternate side parking for street cleaning, commercial vehicle restrictions during certain hours, and meter regulations that vary by neighborhood and time of day. Handicapped parking spaces require proper permits and carry severe penalties for violations including substantial fines and possible towing. Loading zones, bus stops, and taxi stands have specific time restrictions and usage requirements that must be observed to avoid citations and maintain public transportation efficiency.",
+                    "wordCount": 200,
+                    "readingTimeSeconds": 54
                 }
             ]
         },
+        "videos": [
+            {
+                "id": "traffic-laws-video",
+                "title": "New York Traffic Laws Overview",
+                "duration": 300,
+                "description": "Comprehensive review of NY state traffic regulations"
+            }
+        ],
+        "charts": [
+            {
+                "id": "speed-limits",
+                "title": "New York State Speed Limits by Area",
+                "minViewTime": 30
+            }
+        ],
         "quiz": {
             "questions": [
                 {
