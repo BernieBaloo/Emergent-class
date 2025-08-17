@@ -40,7 +40,7 @@ function App() {
   // Initialize user on app load
   useEffect(() => {
     const currentUser = authService.getCurrentUser();
-    if (currentUser) {
+    if (currentUser && authService.isAuthenticated()) {
       setUser(currentUser);
     }
   }, []);
