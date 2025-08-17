@@ -4,12 +4,15 @@ import { Button } from './ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { RadioGroup, RadioGroupItem } from './ui/radio-group';
 import { Label } from './ui/label';
+import LoadingSpinner from './LoadingSpinner';
 
-const Quiz = ({ questions, moduleTitle, onComplete, onBack, isFinalExam = false }) => {
+const Quiz = ({ questions, moduleTitle, onComplete, onBack, isFinalExam = false, onSubmit }) => {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState({});
   const [showResults, setShowResults] = useState(false);
   const [score, setScore] = useState(0);
+  const [submitting, setSubmitting] = useState(false);
+  const [result, setResult] = useState(null);
 
   const handleAnswerSelect = (questionId, answerIndex) => {
     setAnswers(prev => ({
@@ -18,11 +21,11 @@ const Quiz = ({ questions, moduleTitle, onComplete, onBack, isFinalExam = false 
     }));
   };
 
-  const handleNext = () => {
+  const handleNext = async () => {
     if (currentQuestion < questions.length - 1) {
       setCurrentQuestion(currentQuestion + 1);
     } else {
-      calculateScore();
+      await handleSubmitQuiz();
     }
   };
 
@@ -32,16 +35,48 @@ const Quiz = ({ questions, moduleTitle, onComplete, onBack, isFinalExam = false 
     }
   };
 
-  const calculateScore = () => {
-    let correct = 0;
-    questions.forEach(question => {
-      if (answers[question.id] === question.correctAnswer) {
-        correct++;
+  const handleSubmitQuiz = async () => {
+    setSubmitting(true);
+    
+    try {
+      // Convert answers to array format expected by API
+      const answersArray = questions.map(question => answers[question.id] || 0);
+      
+      let submissionResult;
+      if (onSubmit) {
+        // Use provided submission function (for module quizzes and final exam)
+        submissionResult = await onSubmit(answersArray);
+      } else {
+        // Fallback to local calculation (should not happen with API integration)
+        let correct = 0;
+        questions.forEach(question => {
+          if (answers[question.id] === question.correctAnswer) {
+            correct++;
+          }
+        });
+        const percentage = Math.round((correct / questions.length) * 100);
+        submissionResult = {
+          score: percentage,
+          passed: percentage >= 80,
+          correctAnswers: correct,
+          totalQuestions: questions.length
+        };
       }
-    });
-    const percentage = Math.round((correct / questions.length) * 100);
-    setScore(percentage);
-    setShowResults(true);
+
+      setResult(submissionResult);
+      setScore(submissionResult.score);
+      setShowResults(true);
+      
+      // Call onComplete with result
+      if (onComplete) {
+        onComplete(submissionResult.passed, submissionResult);
+      }
+    } catch (error) {
+      console.error('Failed to submit quiz:', error);
+      // Handle error - could show error message
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const getScoreColor = (score) => {
@@ -62,8 +97,18 @@ const Quiz = ({ questions, moduleTitle, onComplete, onBack, isFinalExam = false 
     return "Please review the course material carefully and retake the quiz.";
   };
 
-  if (showResults) {
-    const passed = score >= 80;
+  if (submitting) {
+    return (
+      <div className="flex-1 overflow-y-auto bg-white">
+        <div className="max-w-3xl mx-auto p-8">
+          <LoadingSpinner text="Submitting your quiz..." />
+        </div>
+      </div>
+    );
+  }
+
+  if (showResults && result) {
+    const passed = result.passed;
     
     return (
       <div className="flex-1 overflow-y-auto bg-white">
@@ -89,7 +134,7 @@ const Quiz = ({ questions, moduleTitle, onComplete, onBack, isFinalExam = false 
                   {score}%
                 </div>
                 <p className="text-slate-600 mb-4">
-                  {questions.filter((q, i) => answers[q.id] === q.correctAnswer).length} out of {questions.length} correct
+                  {result.correctAnswers} out of {questions.length} correct
                 </p>
                 <p className={`text-lg font-medium ${passed ? 'text-green-700' : 'text-red-700'}`}>
                   {getScoreMessage(score)}
@@ -140,10 +185,10 @@ const Quiz = ({ questions, moduleTitle, onComplete, onBack, isFinalExam = false 
               <div className="space-y-3">
                 {passed ? (
                   <Button 
-                    onClick={() => onComplete(true)}
+                    onClick={onBack}
                     className="bg-green-600 hover:bg-green-700"
                   >
-                    {isFinalExam ? 'Get Certificate' : 'Complete Module'}
+                    {isFinalExam ? 'View Certificate' : 'Continue Course'}
                     <Award className="w-4 h-4 ml-2" />
                   </Button>
                 ) : (
@@ -152,6 +197,7 @@ const Quiz = ({ questions, moduleTitle, onComplete, onBack, isFinalExam = false 
                       setShowResults(false);
                       setCurrentQuestion(0);
                       setAnswers({});
+                      setResult(null);
                     }}
                     variant="outline"
                   >
