@@ -523,15 +523,15 @@ class NYSPIRPAPITester:
             ]
             
             for module_id, answers in modules_to_complete:
-                # Update time first
-                time_data = {"moduleId": module_id, "timeSpent": 45}
+                # Update time first - spend 50 minutes per module to ensure we meet 320 minute requirement
+                time_data = {"moduleId": module_id, "timeSpent": 50}
                 self.make_request("POST", "/user/progress/time", time_data)
                 
                 # Submit quiz
                 quiz_data = {
                     "moduleId": module_id,
                     "answers": answers,
-                    "timeSpent": 45
+                    "timeSpent": 50
                 }
                 response = self.make_request("POST", "/user/quiz/submit", quiz_data)
                 
