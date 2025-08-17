@@ -5,7 +5,7 @@ from datetime import datetime
 
 from models.certificate import Certificate, CertificateResponse, CertificateVerificationRequest, CertificateVerificationResponse
 from auth import get_current_user_id
-from server import get_database
+from database import get_database
 
 router = APIRouter(prefix="/certificate", tags=["certificates"])
 
