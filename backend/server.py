@@ -6,7 +6,7 @@ import logging
 from pathlib import Path
 
 # Import routes
-from routes import auth, courses, progress, certificates
+from routes import auth, courses, progress, certificates, compliance
 from database import close_database
 
 ROOT_DIR = Path(__file__).parent
