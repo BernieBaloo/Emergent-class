@@ -3,138 +3,138 @@
     "test": "API Health Check",
     "success": true,
     "details": "API is accessible: NYS PIRP Defensive Driving Course API",
-    "timestamp": "2025-08-17T18:23:09.534174"
+    "timestamp": "2025-08-17T18:24:06.321718"
   },
   {
     "test": "User Registration (Valid)",
-    "success": true,
-    "details": "User registered successfully. ID: 68a21e0e9276733716187ab1",
-    "timestamp": "2025-08-17T18:23:10.310566"
+    "success": false,
+    "details": "Registration failed with status 400: Email already registered",
+    "timestamp": "2025-08-17T18:24:06.845112"
   },
   {
     "test": "Age Validation (Under 18)",
     "success": true,
     "details": "Correctly rejected underage user",
-    "timestamp": "2025-08-17T18:23:10.819797"
+    "timestamp": "2025-08-17T18:24:07.358174"
   },
   {
     "test": "Duplicate Registration",
     "success": true,
     "details": "Correctly rejected duplicate email",
-    "timestamp": "2025-08-17T18:23:11.328278"
+    "timestamp": "2025-08-17T18:24:07.868513"
   },
   {
     "test": "User Login (Valid)",
     "success": true,
     "details": "Login successful with valid credentials",
-    "timestamp": "2025-08-17T18:23:12.072266"
+    "timestamp": "2025-08-17T18:24:08.613761"
   },
   {
     "test": "User Login (Invalid)",
     "success": true,
     "details": "Correctly rejected invalid credentials",
-    "timestamp": "2025-08-17T18:23:12.813530"
+    "timestamp": "2025-08-17T18:24:09.357033"
   },
   {
     "test": "Get User Profile",
     "success": false,
     "details": "Failed with status 404: User not found",
-    "timestamp": "2025-08-17T18:23:13.347952"
+    "timestamp": "2025-08-17T18:24:09.873291"
   },
   {
     "test": "Get User Profile (Unauthorized)",
     "success": true,
     "details": "Correctly rejected unauthorized request",
-    "timestamp": "2025-08-17T18:23:13.855319"
+    "timestamp": "2025-08-17T18:24:10.381329"
   },
   {
     "test": "Get Course Modules",
     "success": true,
     "details": "Retrieved 8 course modules",
-    "timestamp": "2025-08-17T18:23:14.363099"
+    "timestamp": "2025-08-17T18:24:10.906661"
   },
   {
     "test": "Get Final Exam",
     "success": true,
     "details": "Retrieved final exam with 15 questions",
-    "timestamp": "2025-08-17T18:23:14.870326"
+    "timestamp": "2025-08-17T18:24:11.417518"
   },
   {
     "test": "Get Course Requirements",
     "success": true,
     "details": "Retrieved course requirements: 320 minutes minimum",
-    "timestamp": "2025-08-17T18:23:15.377085"
+    "timestamp": "2025-08-17T18:24:11.927700"
   },
   {
     "test": "Get Module Quiz",
     "success": true,
     "details": "Retrieved quiz for module 1 with 3 questions",
-    "timestamp": "2025-08-17T18:23:15.884399"
+    "timestamp": "2025-08-17T18:24:12.438662"
   },
   {
     "test": "Get Module Quiz (Invalid)",
     "success": true,
     "details": "Correctly returned 404 for invalid module ID",
-    "timestamp": "2025-08-17T18:23:16.392027"
+    "timestamp": "2025-08-17T18:24:12.947900"
   },
   {
     "test": "Get User Progress",
     "success": true,
     "details": "Retrieved user progress: 0 minutes spent",
-    "timestamp": "2025-08-17T18:23:16.915677"
+    "timestamp": "2025-08-17T18:24:13.461870"
   },
   {
     "test": "Update Time Spent",
     "success": false,
     "details": "Exception: Expecting value: line 1 column 1 (char 0)",
-    "timestamp": "2025-08-17T18:23:17.428020"
+    "timestamp": "2025-08-17T18:24:13.975931"
   },
   {
     "test": "Submit Quiz (Passing)",
     "success": false,
     "details": "Exception: Expecting value: line 1 column 1 (char 0)",
-    "timestamp": "2025-08-17T18:23:17.938669"
+    "timestamp": "2025-08-17T18:24:14.492064"
   },
   {
     "test": "Submit Quiz (Failing)",
     "success": false,
     "details": "Exception: Expecting value: line 1 column 1 (char 0)",
-    "timestamp": "2025-08-17T18:23:18.451089"
+    "timestamp": "2025-08-17T18:24:15.009983"
   },
   {
     "test": "Complete All Modules",
     "success": false,
     "details": "Failed to complete module 3",
-    "timestamp": "2025-08-17T18:23:18.974191"
+    "timestamp": "2025-08-17T18:24:15.535746"
   },
   {
     "test": "Submit Final Exam (Passing)",
     "success": false,
     "details": "Exception: Expecting value: line 1 column 1 (char 0)",
-    "timestamp": "2025-08-17T18:23:19.487209"
+    "timestamp": "2025-08-17T18:24:16.049903"
   },
   {
     "test": "Get Certificate",
     "success": false,
     "details": "Failed with status 404: Certificate not found",
-    "timestamp": "2025-08-17T18:23:19.996488"
+    "timestamp": "2025-08-17T18:24:16.561345"
   },
   {
     "test": "Download Certificate",
     "success": false,
     "details": "No certificate ID available",
-    "timestamp": "2025-08-17T18:23:20.496636"
+    "timestamp": "2025-08-17T18:24:17.061481"
   },
   {
     "test": "Verify Certificate (Valid)",
     "success": false,
     "details": "No certificate ID available",
-    "timestamp": "2025-08-17T18:23:20.996769"
+    "timestamp": "2025-08-17T18:24:17.561608"
   },
   {
     "test": "Verify Certificate (Invalid)",
     "success": true,
     "details": "Correctly identified invalid certificate",
-    "timestamp": "2025-08-17T18:23:21.506096"
+    "timestamp": "2025-08-17T18:24:18.072034"
   }
 ]
