@@ -27,7 +27,7 @@ async def get_or_create_user_progress(user_id: str, db: AsyncIOMotorDatabase) ->
         # Create new progress record
         new_progress = UserProgress(userId=ObjectId(user_id))
         result = await db.user_progress.insert_one(new_progress.dict(by_alias=True))
-        new_progress.id = result.inserted_id
+        # The ID is already set by the model's default_factory
         return new_progress
 
 @router.get("/progress", response_model=ProgressResponse)
