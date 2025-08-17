@@ -31,6 +31,15 @@ const Sidebar = ({ modules, currentModule, onModuleSelect, progress, finalExamUn
           <p className="text-xs text-slate-600 mt-2">
             {modules.filter(m => m.completed).length} of {modules.length} modules completed
           </p>
+          <div className="mt-3 pt-2 border-t border-blue-200">
+            <div className="flex items-center justify-between text-xs text-slate-600">
+              <span>Total Time:</span>
+              <span>{formatTime(modules.reduce((acc, m) => acc + m.timeSpent, 0))} / 5h 20m</span>
+            </div>
+            <div className="text-xs text-green-600 mt-1">
+              ✓ NYS DMV PIRP Approved
+            </div>
+          </div>
         </Card>
 
         <div className="space-y-2">
