@@ -99,7 +99,7 @@ COURSE_MODULES = [
     {
         "id": 2,
         "title": "Driving While Intoxicated (DWI) and Hazardous Acts",
-        "duration": 70,  # Increased for comprehensive coverage
+        "duration": 40,  # Minimum time required for this module  # Increased for comprehensive coverage
         "completed": False,
         "timeSpent": 0,
         "required": True,
