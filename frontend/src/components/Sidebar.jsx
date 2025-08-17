@@ -101,6 +101,31 @@ const Sidebar = ({ modules, currentModule, onModuleSelect, progress, finalExamUn
 
           <div className="pt-4 border-t border-slate-200 mt-4">
             <button
+              onClick={() => onModuleSelect('compliance')}
+              className={`w-full text-left p-3 rounded-lg transition-all duration-200 mb-2 ${
+                currentModule === 'compliance'
+                  ? 'bg-white shadow-sm border-l-4 border-purple-500'
+                  : 'hover:bg-white hover:shadow-sm bg-gradient-to-r from-purple-50 to-pink-50 border border-purple-200'
+              }`}
+            >
+              <div className="flex items-start gap-3">
+                <BookOpen className={`w-5 h-5 mt-1 ${
+                  currentModule === 'compliance' ? 'text-purple-600' : 'text-purple-500'
+                }`} />
+                <div className="flex-1">
+                  <h3 className={`text-sm font-medium ${
+                    currentModule === 'compliance' ? 'text-purple-900' : 'text-purple-800'
+                  }`}>
+                    Course Information
+                  </h3>
+                  <p className="text-xs text-slate-600 mt-1">
+                    NYS DMV requirements & benefits
+                  </p>
+                </div>
+              </div>
+            </button>
+
+            <button
               onClick={() => onModuleSelect('final-exam')}
               disabled={!finalExamUnlocked}
               className={`w-full text-left p-3 rounded-lg transition-all duration-200 ${
@@ -120,7 +145,7 @@ const Sidebar = ({ modules, currentModule, onModuleSelect, progress, finalExamUn
                     Final Assessment
                   </h3>
                   <p className="text-xs text-slate-600 mt-1">
-                    {finalExamUnlocked ? 'Ready to take exam' : 'Complete all modules first'}
+                    {finalExamUnlocked ? '15 questions - 80% to pass' : 'Complete all modules first'}
                   </p>
                 </div>
               </div>
