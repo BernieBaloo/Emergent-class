@@ -184,7 +184,7 @@ COURSE_MODULES = [
     {
         "id": 3,
         "title": "Aggressive Driving and Road Rage",
-        "duration": 55,  # Increased for video and comprehensive coverage
+        "duration": 40,  # Minimum time required for this module
         "completed": False,
         "timeSpent": 0,
         "required": True,
