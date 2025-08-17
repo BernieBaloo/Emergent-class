@@ -21,8 +21,8 @@ COURSE_MODULES = [
                 {
                     "title": "Understanding Traffic Crash Statistics",
                     "content": "New York State experiences approximately 300,000 traffic crashes annually, resulting in over 1,000 fatalities and 150,000 injuries. These staggering numbers represent not just statistics, but real people whose lives have been forever changed by preventable crashes. The economic cost of these crashes exceeds $15 billion per year, including medical expenses, property damage, lost productivity, emergency response costs, and legal proceedings. Understanding these statistics helps drivers recognize the critical importance of defensive driving techniques and safe driving practices. Every crash has multiple contributing factors, and by learning to identify and avoid these risk factors, we can significantly reduce our chances of being involved in a traffic incident. The data shows that most crashes are preventable through proper education, awareness, and application of defensive driving principles.",
-                    "wordCount": 142,
-                    "readingTimeSeconds": 38
+                    "wordCount": 124,
+                    "readingTimeSeconds": 30
                 },
                 {
                     "title": "Leading Causes of Traffic Crashes in NY",
