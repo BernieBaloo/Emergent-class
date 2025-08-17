@@ -9,6 +9,7 @@ const ModuleContent = ({
   module, 
   onComplete, 
   onTimeUpdate, 
+  onQuizSubmit,
   isCompleted 
 }) => {
   const [currentSection, setCurrentSection] = useState(0);
@@ -31,7 +32,7 @@ const ModuleContent = ({
     }, 60000); // Update every minute
 
     return () => clearInterval(interval);
-  }, [module.id, sessionStartTime, onTimeUpdate]);
+  }, [module.id, sessionStartTime, onTimeUpdate, module.timeSpent]);
 
   const formatTime = (minutes) => {
     if (minutes < 60) return `${minutes}m`;
@@ -55,9 +56,20 @@ const ModuleContent = ({
     }
   };
 
-  const handleQuizComplete = (passed) => {
+  const handleQuizComplete = async (passed, result) => {
     if (passed) {
       onComplete(module.id);
+    }
+    setShowQuiz(false);
+  };
+
+  const handleQuizSubmit = async (answers) => {
+    try {
+      const result = await onQuizSubmit(module.id, answers, timeSpent);
+      return result;
+    } catch (err) {
+      console.error('Failed to submit quiz:', err);
+      throw err;
     }
   };
 
@@ -68,6 +80,7 @@ const ModuleContent = ({
         moduleTitle={module.title}
         onComplete={handleQuizComplete}
         onBack={() => setShowQuiz(false)}
+        onSubmit={handleQuizSubmit}
       />
     );
   }
