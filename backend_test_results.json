@@ -3,138 +3,174 @@
     "test": "API Health Check",
     "success": true,
     "details": "API is accessible: NYS PIRP Defensive Driving Course API",
-    "timestamp": "2025-08-17T18:27:31.541309"
+    "timestamp": "2025-08-17T20:17:19.883874"
   },
   {
     "test": "User Registration (Valid)",
     "success": true,
-    "details": "User registered successfully. ID: 68a21f14e6f3d62ad7ee2c80",
-    "timestamp": "2025-08-17T18:27:32.289476"
+    "details": "User registered successfully. ID: 68a238d02ebfd008061182df",
+    "timestamp": "2025-08-17T20:17:20.679610"
   },
   {
     "test": "Age Validation (Under 18)",
     "success": true,
     "details": "Correctly rejected underage user",
-    "timestamp": "2025-08-17T18:27:32.799036"
+    "timestamp": "2025-08-17T20:17:21.188624"
   },
   {
     "test": "Duplicate Registration",
     "success": true,
     "details": "Correctly rejected duplicate email",
-    "timestamp": "2025-08-17T18:27:33.308587"
+    "timestamp": "2025-08-17T20:17:21.697981"
   },
   {
     "test": "User Login (Valid)",
     "success": true,
     "details": "Login successful with valid credentials",
-    "timestamp": "2025-08-17T18:27:34.050236"
+    "timestamp": "2025-08-17T20:17:22.439615"
   },
   {
     "test": "User Login (Invalid)",
     "success": true,
     "details": "Correctly rejected invalid credentials",
-    "timestamp": "2025-08-17T18:27:34.793498"
+    "timestamp": "2025-08-17T20:17:23.182174"
   },
   {
     "test": "Get User Profile",
     "success": false,
     "details": "Failed with status 404: User not found",
-    "timestamp": "2025-08-17T18:27:35.302543"
+    "timestamp": "2025-08-17T20:17:23.698544"
   },
   {
     "test": "Get User Profile (Unauthorized)",
     "success": true,
     "details": "Correctly rejected unauthorized request",
-    "timestamp": "2025-08-17T18:27:35.809861"
+    "timestamp": "2025-08-17T20:17:24.206243"
   },
   {
     "test": "Get Course Modules",
     "success": true,
     "details": "Retrieved 8 course modules",
-    "timestamp": "2025-08-17T18:27:36.317272"
+    "timestamp": "2025-08-17T20:17:24.717787"
+  },
+  {
+    "test": "Course Modules IPIRP Compliance",
+    "success": true,
+    "details": "All 8 modules are IPIRP compliant with 320 minutes total duration",
+    "timestamp": "2025-08-17T20:17:25.226536"
   },
   {
     "test": "Get Final Exam",
     "success": true,
     "details": "Retrieved final exam with 15 questions",
-    "timestamp": "2025-08-17T18:27:36.824548"
+    "timestamp": "2025-08-17T20:17:25.735132"
   },
   {
     "test": "Get Course Requirements",
     "success": true,
     "details": "Retrieved course requirements: 320 minutes minimum",
-    "timestamp": "2025-08-17T18:27:37.331522"
+    "timestamp": "2025-08-17T20:17:26.242113"
   },
   {
     "test": "Get Module Quiz",
     "success": true,
     "details": "Retrieved quiz for module 1 with 3 questions",
-    "timestamp": "2025-08-17T18:27:37.838883"
+    "timestamp": "2025-08-17T20:17:26.748493"
   },
   {
     "test": "Get Module Quiz (Invalid)",
     "success": true,
     "details": "Correctly returned 404 for invalid module ID",
-    "timestamp": "2025-08-17T18:27:38.346352"
+    "timestamp": "2025-08-17T20:17:27.255347"
+  },
+  {
+    "test": "IPIRP Compliance Validation",
+    "success": true,
+    "details": "Course is FULLY COMPLIANT with 0 issues",
+    "timestamp": "2025-08-17T20:17:27.763902"
+  },
+  {
+    "test": "IPIRP Compliance Report",
+    "success": true,
+    "details": "Compliance report generated successfully",
+    "timestamp": "2025-08-17T20:17:28.272626"
+  },
+  {
+    "test": "IPIRP Compliance Summary",
+    "success": true,
+    "details": "Summary: 8 modules, 8 compliant, overall compliant: True",
+    "timestamp": "2025-08-17T20:17:28.782275"
+  },
+  {
+    "test": "Compliance Endpoints (Unauthorized)",
+    "success": true,
+    "details": "All compliance endpoints correctly require authentication",
+    "timestamp": "2025-08-17T20:17:29.340335"
   },
   {
     "test": "Get User Progress",
     "success": true,
     "details": "Retrieved user progress: 0 minutes spent",
-    "timestamp": "2025-08-17T18:27:38.856696"
+    "timestamp": "2025-08-17T20:17:29.850665"
+  },
+  {
+    "test": "User Progress Race Condition",
+    "success": true,
+    "details": "No race condition detected: 5/5 requests succeeded",
+    "timestamp": "2025-08-17T20:17:30.900936"
   },
   {
     "test": "Update Time Spent",
     "success": true,
     "details": "Successfully updated time for module 1",
-    "timestamp": "2025-08-17T18:27:39.368284"
+    "timestamp": "2025-08-17T20:17:31.412124"
   },
   {
     "test": "Submit Quiz (Passing)",
     "success": true,
     "details": "Quiz passed with score 100%",
-    "timestamp": "2025-08-17T18:27:39.880503"
+    "timestamp": "2025-08-17T20:17:31.922679"
   },
   {
     "test": "Submit Quiz (Failing)",
     "success": true,
     "details": "Quiz correctly failed with score 0%",
-    "timestamp": "2025-08-17T18:27:40.392057"
+    "timestamp": "2025-08-17T20:17:32.433677"
   },
   {
     "test": "Complete All Modules",
     "success": true,
     "details": "Successfully completed all 8 modules",
-    "timestamp": "2025-08-17T18:27:41.239699"
+    "timestamp": "2025-08-17T20:17:33.226642"
   },
   {
     "test": "Submit Final Exam (Passing)",
     "success": true,
     "details": "Final exam passed with score 100%. Certificate ID: None",
-    "timestamp": "2025-08-17T18:27:41.752049"
+    "timestamp": "2025-08-17T20:17:33.739236"
   },
   {
     "test": "Get Certificate",
     "success": false,
     "details": "Failed with status 404: Certificate not found",
-    "timestamp": "2025-08-17T18:27:42.262612"
+    "timestamp": "2025-08-17T20:17:34.247737"
   },
   {
     "test": "Download Certificate",
     "success": false,
     "details": "No certificate ID available",
-    "timestamp": "2025-08-17T18:27:42.762778"
+    "timestamp": "2025-08-17T20:17:34.747880"
   },
   {
     "test": "Verify Certificate (Valid)",
     "success": false,
     "details": "No certificate ID available",
-    "timestamp": "2025-08-17T18:27:43.262938"
+    "timestamp": "2025-08-17T20:17:35.248014"
   },
   {
     "test": "Verify Certificate (Invalid)",
     "success": true,
     "details": "Correctly identified invalid certificate",
-    "timestamp": "2025-08-17T18:27:43.772231"
+    "timestamp": "2025-08-17T20:17:35.761810"
   }
 ]
