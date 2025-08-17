@@ -3,7 +3,9 @@ import './App.css';
 import Sidebar from './components/Sidebar';
 import ModuleContent from './components/ModuleContent';
 import Quiz from './components/Quiz';
-import { courseModules, finalExam } from './mock/courseData';
+import ComplianceInfo from './components/ComplianceInfo';
+import Certificate from './components/Certificate';
+import { courseModules, finalExam, courseRequirements } from './mock/courseData';
 import { Toaster } from './components/ui/toaster';
 import { useToast } from './hooks/use-toast';
 
