@@ -261,7 +261,7 @@ COURSE_MODULES = [
     {
         "id": 4,
         "title": "Psychological Factors and Driving Distractions",
-        "duration": 60,
+        "duration": 40,  # Minimum time required for this module
         "completed": False,
         "timeSpent": 0,
         "required": True,
