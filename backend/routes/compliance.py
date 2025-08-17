@@ -6,20 +6,19 @@ from fastapi import APIRouter, Depends, HTTPException
 from typing import Dict, Any
 import logging
 from ..course_compliance_validator import CourseComplianceValidator, validate_course_compliance, get_compliance_report
-from ..models.auth import User
-from ..utils.auth import get_current_user
+from ..auth import get_current_user_id
 
-router = APIRouter()
+router = APIRouter(prefix="/compliance", tags=["compliance"])
 logger = logging.getLogger(__name__)
 
-@router.get("/api/compliance/validate", response_model=Dict[str, Any])
-async def validate_course_compliance_endpoint(current_user: User = Depends(get_current_user)):
+@router.get("/validate", response_model=Dict[str, Any])
+async def validate_course_compliance_endpoint(current_user_id: str = Depends(get_current_user_id)):
     """
     Validate complete course compliance with NYS IPIRP requirements
     Returns detailed validation results
     """
     try:
-        logger.info(f"Running compliance validation requested by user: {current_user.email}")
+        logger.info(f"Running compliance validation requested by user: {current_user_id}")
         
         validation_results = validate_course_compliance()
         
@@ -28,35 +27,35 @@ async def validate_course_compliance_endpoint(current_user: User = Depends(get_c
         return {
             "success": True,
             "validation_results": validation_results,
-            "user": current_user.email
+            "user": current_user_id
         }
         
     except Exception as e:
         logger.error(f"Error during compliance validation: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Compliance validation failed: {str(e)}")
 
-@router.get("/api/compliance/report")
-async def get_compliance_report_endpoint(current_user: User = Depends(get_current_user)):
+@router.get("/report")
+async def get_compliance_report_endpoint(current_user_id: str = Depends(get_current_user_id)):
     """
     Get formatted compliance report as text
     """
     try:
-        logger.info(f"Compliance report requested by user: {current_user.email}")
+        logger.info(f"Compliance report requested by user: {current_user_id}")
         
         report = get_compliance_report()
         
         return {
             "success": True,
             "report": report,
-            "user": current_user.email
+            "user": current_user_id
         }
         
     except Exception as e:
         logger.error(f"Error generating compliance report: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Compliance report generation failed: {str(e)}")
 
-@router.get("/api/compliance/summary")
-async def get_compliance_summary(current_user: User = Depends(get_current_user)):
+@router.get("/summary")
+async def get_compliance_summary(current_user_id: str = Depends(get_current_user_id)):
     """
     Get quick compliance summary with key metrics
     """
@@ -79,7 +78,7 @@ async def get_compliance_summary(current_user: User = Depends(get_current_user))
         return {
             "success": True,
             "summary": summary,
-            "user": current_user.email
+            "user": current_user_id
         }
         
     except Exception as e:
