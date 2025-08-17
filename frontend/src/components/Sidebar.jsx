@@ -1,9 +1,10 @@
 import React from 'react';
-import { BookOpen, Clock, CheckCircle, Award } from 'lucide-react';
+import { BookOpen, Clock, CheckCircle, Award, LogOut, User } from 'lucide-react';
 import { Card } from './ui/card';
 import { Progress } from './ui/progress';
+import { Button } from './ui/button';
 
-const Sidebar = ({ modules, currentModule, onModuleSelect, progress, finalExamUnlocked }) => {
+const Sidebar = ({ modules, currentModule, onModuleSelect, progress, finalExamUnlocked, onLogout, user }) => {
   const formatTime = (minutes) => {
     if (minutes < 60) return `${minutes}m`;
     const hours = Math.floor(minutes / 60);
@@ -11,16 +12,42 @@ const Sidebar = ({ modules, currentModule, onModuleSelect, progress, finalExamUn
     return `${hours}h ${mins}m`;
   };
 
+  const getTotalTimeSpent = () => {
+    return modules.reduce((acc, module) => acc + (module.timeSpent || 0), 0);
+  };
+
   return (
     <div className="w-72 bg-slate-50 border-r border-slate-200 h-screen overflow-y-auto">
       <div className="p-6">
-        <div className="flex items-center gap-3 mb-6">
+        <div className="flex items-center gap-3 mb-4">
           <BookOpen className="w-8 h-8 text-blue-600" />
           <div>
             <h1 className="text-xl font-bold text-slate-800">NY Defensive Driving</h1>
             <p className="text-sm text-slate-600">State Approved Course</p>
           </div>
         </div>
+
+        {/* User Info */}
+        {user && (
+          <Card className="p-3 mb-4 bg-gradient-to-r from-slate-50 to-gray-50 border-slate-200">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <User className="w-4 h-4 text-slate-600" />
+                <span className="text-sm font-medium text-slate-700">
+                  {user.firstName} {user.lastName}
+                </span>
+              </div>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={onLogout}
+                className="h-6 px-2 text-slate-500 hover:text-slate-700"
+              >
+                <LogOut className="w-3 h-3" />
+              </Button>
+            </div>
+          </Card>
+        )}
 
         <Card className="p-4 mb-6 bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
           <div className="flex items-center justify-between mb-2">
@@ -34,7 +61,7 @@ const Sidebar = ({ modules, currentModule, onModuleSelect, progress, finalExamUn
           <div className="mt-3 pt-2 border-t border-blue-200">
             <div className="flex items-center justify-between text-xs text-slate-600">
               <span>Total Time:</span>
-              <span>{formatTime(modules.reduce((acc, m) => acc + m.timeSpent, 0))} / 5h 20m</span>
+              <span>{formatTime(getTotalTimeSpent())} / 5h 20m</span>
             </div>
             <div className="text-xs text-green-600 mt-1">
               ✓ NYS DMV PIRP Approved
@@ -82,14 +109,14 @@ const Sidebar = ({ modules, currentModule, onModuleSelect, progress, finalExamUn
                   <div className="flex items-center gap-2 mt-1">
                     <Clock className="w-3 h-3 text-slate-500" />
                     <span className="text-xs text-slate-600">
-                      {formatTime(module.timeSpent)} / {formatTime(module.duration)}
+                      {formatTime(module.timeSpent || 0)} / {formatTime(module.duration)}
                     </span>
                   </div>
                   
-                  {module.timeSpent > 0 && (
+                  {(module.timeSpent || 0) > 0 && (
                     <div className="mt-2">
                       <Progress 
-                        value={(module.timeSpent / module.duration) * 100} 
+                        value={((module.timeSpent || 0) / module.duration) * 100} 
                         className="h-1"
                       />
                     </div>
