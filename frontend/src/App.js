@@ -1,52 +1,168 @@
-import { useEffect } from "react";
-import "./App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import React, { useState, useEffect } from 'react';
+import './App.css';
+import Sidebar from './components/Sidebar';
+import ModuleContent from './components/ModuleContent';
+import Quiz from './components/Quiz';
+import { courseModules, finalExam } from './mock/courseData';
+import { Toaster } from './components/ui/toaster';
+import { useToast } from './hooks/use-toast';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+function App() {
+  const [modules, setModules] = useState([]);
+  const [currentModule, setCurrentModule] = useState(1);
+  const [showFinalExam, setShowFinalExam] = useState(false);
+  const [courseCompleted, setCourseCompleted] = useState(false);
+  const { toast } = useToast();
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
+  // Load data from localStorage on component mount
+  useEffect(() => {
+    const savedModules = localStorage.getItem('defensiveDrivingModules');
+    const savedCurrentModule = localStorage.getItem('currentModule');
+    const savedCourseCompleted = localStorage.getItem('courseCompleted');
+
+    if (savedModules) {
+      setModules(JSON.parse(savedModules));
+    } else {
+      setModules(courseModules);
+    }
+
+    if (savedCurrentModule) {
+      setCurrentModule(JSON.parse(savedCurrentModule));
+    }
+
+    if (savedCourseCompleted) {
+      setCourseCompleted(JSON.parse(savedCourseCompleted));
+    }
+  }, []);
+
+  // Save to localStorage whenever modules change
+  useEffect(() => {
+    if (modules.length > 0) {
+      localStorage.setItem('defensiveDrivingModules', JSON.stringify(modules));
+    }
+  }, [modules]);
+
+  useEffect(() => {
+    localStorage.setItem('currentModule', JSON.stringify(currentModule));
+  }, [currentModule]);
+
+  useEffect(() => {
+    localStorage.setItem('courseCompleted', JSON.stringify(courseCompleted));
+  }, [courseCompleted]);
+
+  const handleModuleSelect = (moduleId) => {
+    if (moduleId === 'final-exam') {
+      setShowFinalExam(true);
+      setCurrentModule('final-exam');
+    } else {
+      setShowFinalExam(false);
+      setCurrentModule(moduleId);
     }
   };
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
+  const handleModuleComplete = (moduleId) => {
+    setModules(prevModules => 
+      prevModules.map(module => 
+        module.id === moduleId 
+          ? { ...module, completed: true }
+          : module
+      )
+    );
+
+    toast({
+      title: "Module Completed!",
+      description: `You've successfully completed Module ${moduleId}. Great job!`,
+    });
+
+    // Check if all modules are completed
+    const updatedModules = modules.map(module => 
+      module.id === moduleId ? { ...module, completed: true } : module
+    );
+    
+    if (updatedModules.every(module => module.completed)) {
+      toast({
+        title: "All Modules Complete!",
+        description: "You can now take the final assessment to get your certificate.",
+      });
+    }
+  };
+
+  const handleTimeUpdate = (moduleId, timeSpent) => {
+    setModules(prevModules =>
+      prevModules.map(module =>
+        module.id === moduleId
+          ? { ...module, timeSpent }
+          : module
+      )
+    );
+  };
+
+  const handleFinalExamComplete = (passed) => {
+    if (passed) {
+      setCourseCompleted(true);
+      toast({
+        title: "Congratulations! 🎉",
+        description: "You've successfully completed the NY Defensive Driving Course!",
+      });
+    } else {
+      toast({
+        title: "Please Try Again",
+        description: "You need 80% to pass the final assessment. Review the material and retake the exam.",
+        variant: "destructive"
+      });
+    }
+  };
+
+  const calculateProgress = () => {
+    if (modules.length === 0) return 0;
+    const completedModules = modules.filter(module => module.completed).length;
+    return (completedModules / modules.length) * 100;
+  };
+
+  const allModulesCompleted = modules.every(module => module.completed);
+  const currentModuleData = modules.find(module => module.id === currentModule);
 
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
-
-function App() {
-  return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+    <div className="flex h-screen bg-slate-100">
+      <Sidebar
+        modules={modules}
+        currentModule={currentModule}
+        onModuleSelect={handleModuleSelect}
+        progress={calculateProgress()}
+        finalExamUnlocked={allModulesCompleted}
+      />
+      
+      <div className="flex-1 flex flex-col">
+        {showFinalExam ? (
+          <Quiz
+            questions={finalExam.questions}
+            moduleTitle="Final Assessment"
+            onComplete={handleFinalExamComplete}
+            onBack={() => setShowFinalExam(false)}
+            isFinalExam={true}
+          />
+        ) : currentModuleData ? (
+          <ModuleContent
+            module={currentModuleData}
+            onComplete={handleModuleComplete}
+            onTimeUpdate={handleTimeUpdate}
+            isCompleted={currentModuleData.completed}
+          />
+        ) : (
+          <div className="flex-1 flex items-center justify-center">
+            <div className="text-center">
+              <h2 className="text-2xl font-bold text-slate-800 mb-4">
+                Welcome to NY Defensive Driving Course
+              </h2>
+              <p className="text-slate-600">
+                Select a module from the sidebar to begin your course.
+              </p>
+            </div>
+          </div>
+        )}
+      </div>
+      
+      <Toaster />
     </div>
   );
 }
