@@ -687,6 +687,227 @@ class NYSPIRPAPITester:
             self.log_test("Verify Certificate (Invalid)", False, f"Exception: {str(e)}")
             return False
 
+    # NEW IPIRP COMPLIANCE TESTS
+    def test_compliance_validate(self):
+        """Test IPIRP compliance validation endpoint"""
+        try:
+            response = self.make_request("GET", "/compliance/validate")
+            
+            if response.status_code == 200:
+                data = response.json()
+                if data.get("success") and "validation_results" in data:
+                    validation_results = data["validation_results"]
+                    overall_compliant = validation_results.get("overall_compliant", False)
+                    total_issues = validation_results.get("total_issues", 0)
+                    
+                    if overall_compliant:
+                        self.log_test("IPIRP Compliance Validation", True, 
+                                    f"Course is FULLY COMPLIANT with {total_issues} issues")
+                    else:
+                        self.log_test("IPIRP Compliance Validation", True, 
+                                    f"Validation completed - {total_issues} issues found (not fully compliant)")
+                    return True
+                else:
+                    self.log_test("IPIRP Compliance Validation", False, 
+                                "Missing validation results in response")
+                    return False
+            else:
+                error_msg = response.json().get("detail", "Unknown error") if response.content else "No response content"
+                self.log_test("IPIRP Compliance Validation", False, 
+                            f"Failed with status {response.status_code}: {error_msg}")
+                return False
+        except Exception as e:
+            self.log_test("IPIRP Compliance Validation", False, f"Exception: {str(e)}")
+            return False
+
+    def test_compliance_report(self):
+        """Test IPIRP compliance report endpoint"""
+        try:
+            response = self.make_request("GET", "/compliance/report")
+            
+            if response.status_code == 200:
+                data = response.json()
+                if data.get("success") and "report" in data:
+                    report = data["report"]
+                    if "IPIRP COMPLIANCE" in report and "OVERALL STATUS" in report:
+                        self.log_test("IPIRP Compliance Report", True, 
+                                    "Compliance report generated successfully")
+                        return True
+                    else:
+                        self.log_test("IPIRP Compliance Report", False, 
+                                    "Report content appears incomplete")
+                        return False
+                else:
+                    self.log_test("IPIRP Compliance Report", False, 
+                                "Missing report in response")
+                    return False
+            else:
+                error_msg = response.json().get("detail", "Unknown error") if response.content else "No response content"
+                self.log_test("IPIRP Compliance Report", False, 
+                            f"Failed with status {response.status_code}: {error_msg}")
+                return False
+        except Exception as e:
+            self.log_test("IPIRP Compliance Report", False, f"Exception: {str(e)}")
+            return False
+
+    def test_compliance_summary(self):
+        """Test IPIRP compliance summary endpoint"""
+        try:
+            response = self.make_request("GET", "/compliance/summary")
+            
+            if response.status_code == 200:
+                data = response.json()
+                if data.get("success") and "summary" in data:
+                    summary = data["summary"]
+                    required_fields = ["overall_compliant", "total_issues", "modules_count", 
+                                     "compliant_modules", "time_compliance"]
+                    
+                    missing_fields = [field for field in required_fields if field not in summary]
+                    if not missing_fields:
+                        overall_compliant = summary.get("overall_compliant", False)
+                        modules_count = summary.get("modules_count", 0)
+                        compliant_modules = summary.get("compliant_modules", 0)
+                        
+                        self.log_test("IPIRP Compliance Summary", True, 
+                                    f"Summary: {modules_count} modules, {compliant_modules} compliant, overall compliant: {overall_compliant}")
+                        return True
+                    else:
+                        self.log_test("IPIRP Compliance Summary", False, 
+                                    f"Missing fields in summary: {missing_fields}")
+                        return False
+                else:
+                    self.log_test("IPIRP Compliance Summary", False, 
+                                "Missing summary in response")
+                    return False
+            else:
+                error_msg = response.json().get("detail", "Unknown error") if response.content else "No response content"
+                self.log_test("IPIRP Compliance Summary", False, 
+                            f"Failed with status {response.status_code}: {error_msg}")
+                return False
+        except Exception as e:
+            self.log_test("IPIRP Compliance Summary", False, f"Exception: {str(e)}")
+            return False
+
+    def test_compliance_unauthorized(self):
+        """Test compliance endpoints require authentication"""
+        try:
+            # Temporarily remove auth token
+            temp_token = self.auth_token
+            self.auth_token = None
+            
+            endpoints = ["/compliance/validate", "/compliance/report", "/compliance/summary"]
+            all_unauthorized = True
+            
+            for endpoint in endpoints:
+                response = self.make_request("GET", endpoint)
+                if response.status_code != 403:
+                    all_unauthorized = False
+                    break
+            
+            # Restore auth token
+            self.auth_token = temp_token
+            
+            if all_unauthorized:
+                self.log_test("Compliance Endpoints (Unauthorized)", True, 
+                            "All compliance endpoints correctly require authentication")
+                return True
+            else:
+                self.log_test("Compliance Endpoints (Unauthorized)", False, 
+                            "Some compliance endpoints don't require authentication")
+                return False
+        except Exception as e:
+            self.log_test("Compliance Endpoints (Unauthorized)", False, f"Exception: {str(e)}")
+            return False
+
+    def test_course_modules_ipirp_compliance(self):
+        """Test course modules for IPIRP compliance features"""
+        try:
+            response = self.make_request("GET", "/courses/modules")
+            
+            if response.status_code == 200:
+                data = response.json()
+                modules = data.get("modules", [])
+                
+                if len(modules) != 8:
+                    self.log_test("Course Modules IPIRP Compliance", False, 
+                                f"Expected 8 modules, got {len(modules)}")
+                    return False
+                
+                total_duration = 0
+                compliance_issues = []
+                
+                for module in modules:
+                    module_id = module.get("id", "unknown")
+                    duration = module.get("duration", 0)
+                    total_duration += duration
+                    
+                    # Check for videos (IPIRP requirement)
+                    if "videos" not in module or not module["videos"]:
+                        compliance_issues.append(f"Module {module_id}: Missing videos")
+                    
+                    # Check for charts (IPIRP requirement)  
+                    if "charts" not in module or not module["charts"]:
+                        compliance_issues.append(f"Module {module_id}: Missing charts")
+                    
+                    # Check content sections have word counts and reading times
+                    if "content" in module and "sections" in module["content"]:
+                        for i, section in enumerate(module["content"]["sections"]):
+                            if "wordCount" not in section:
+                                compliance_issues.append(f"Module {module_id} Section {i+1}: Missing wordCount")
+                            if "readingTimeSeconds" not in section:
+                                compliance_issues.append(f"Module {module_id} Section {i+1}: Missing readingTimeSeconds")
+                
+                # Check total duration meets 320-minute requirement
+                if total_duration < 320:
+                    compliance_issues.append(f"Total course duration {total_duration} minutes is below required 320 minutes")
+                
+                if not compliance_issues:
+                    self.log_test("Course Modules IPIRP Compliance", True, 
+                                f"All 8 modules are IPIRP compliant with {total_duration} minutes total duration")
+                    return True
+                else:
+                    self.log_test("Course Modules IPIRP Compliance", False, 
+                                f"IPIRP compliance issues found: {'; '.join(compliance_issues[:3])}...")
+                    return False
+            else:
+                error_msg = response.json().get("detail", "Unknown error") if response.content else "No response content"
+                self.log_test("Course Modules IPIRP Compliance", False, 
+                            f"Failed with status {response.status_code}: {error_msg}")
+                return False
+        except Exception as e:
+            self.log_test("Course Modules IPIRP Compliance", False, f"Exception: {str(e)}")
+            return False
+
+    def test_user_progress_race_condition(self):
+        """Test for authentication race condition on /api/user/progress endpoint"""
+        try:
+            # Make multiple rapid requests to simulate race condition
+            responses = []
+            for i in range(5):
+                response = self.make_request("GET", "/user/progress")
+                responses.append(response.status_code)
+                time.sleep(0.1)  # Small delay between requests
+            
+            # Check if any requests failed with 403 (authentication issue)
+            failed_requests = [status for status in responses if status == 403]
+            successful_requests = [status for status in responses if status == 200]
+            
+            if failed_requests:
+                self.log_test("User Progress Race Condition", False, 
+                            f"Authentication race condition detected: {len(failed_requests)}/5 requests failed with 403")
+                return False
+            elif successful_requests:
+                self.log_test("User Progress Race Condition", True, 
+                            f"No race condition detected: {len(successful_requests)}/5 requests succeeded")
+                return True
+            else:
+                self.log_test("User Progress Race Condition", False, 
+                            f"Unexpected response codes: {responses}")
+                return False
+        except Exception as e:
+            self.log_test("User Progress Race Condition", False, f"Exception: {str(e)}")
+            return False
+
     def run_all_tests(self):
         """Run all tests in sequence"""
         print(f"🚀 Starting NYS PIRP Backend API Tests")
