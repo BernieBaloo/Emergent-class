@@ -78,9 +78,9 @@ async def update_time_spent(
     progress.totalTimeSpent += (time_data.timeSpent - old_time)
     
     # Save to database
-    await db.user_progress.replace_one(
+    await db.user_progress.update_one(
         {"userId": ObjectId(current_user_id)},
-        progress.dict(by_alias=True),
+        {"$set": progress.dict(by_alias=True, exclude={"id"})},
         upsert=True
     )
     
