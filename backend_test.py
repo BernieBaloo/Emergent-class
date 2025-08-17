@@ -29,8 +29,10 @@ class NYSPIRPAPITester:
         self.test_results = []
         
         # Test user data (realistic data for NYS PIRP course)
+        import uuid
+        unique_id = str(uuid.uuid4())[:8]
         self.test_user = {
-            "email": "sarah.johnson@email.com",
+            "email": f"sarah.johnson.{unique_id}@email.com",
             "password": "SecurePass123!",
             "firstName": "Sarah",
             "lastName": "Johnson",
@@ -40,7 +42,7 @@ class NYSPIRPAPITester:
         
         # Underage user for testing age validation
         self.underage_user = {
-            "email": "young.driver@email.com", 
+            "email": f"young.driver.{unique_id}@email.com", 
             "password": "SecurePass123!",
             "firstName": "Young",
             "lastName": "Driver",
