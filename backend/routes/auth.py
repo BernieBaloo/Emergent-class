@@ -6,6 +6,7 @@ from bson import ObjectId
 from models.user import User, UserCreate, UserLogin, UserResponse, hash_password, verify_password
 from auth import create_access_token, get_current_user_id
 from server import get_database
+from server import get_database
 
 router = APIRouter(prefix="/auth", tags=["authentication"])
 
