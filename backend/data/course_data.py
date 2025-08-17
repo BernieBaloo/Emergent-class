@@ -184,30 +184,56 @@ COURSE_MODULES = [
     {
         "id": 3,
         "title": "Aggressive Driving and Road Rage",
-        "duration": 40,
+        "duration": 55,  # Increased for video and comprehensive coverage
         "completed": False,
         "timeSpent": 0,
         "required": True,
+        "readingTime": 25,
+        "videoTime": 15,
+        "chartTime": 15,
         "content": {
             "sections": [
                 {
-                    "title": "Defining Aggressive Driving",
-                    "content": "Aggressive driving includes speeding, tailgating, weaving through traffic, running red lights, making unsafe lane changes, and failing to yield right-of-way. In New York, aggressive driving is defined as committing three or more moving violations during a single, continuous period of driving. This behavior significantly increases crash risk."
+                    "title": "Defining Aggressive Driving Behaviors",
+                    "content": "Aggressive driving encompasses a range of dangerous behaviors that put all road users at risk. In New York State, aggressive driving is legally defined as committing three or more moving violations during a single, continuous period of driving, demonstrating a pattern of reckless disregard for traffic laws and safety. Common aggressive behaviors include excessive speeding, particularly speeding 20 mph or more over the posted limit, tailgating or following too closely behind other vehicles, weaving through traffic lanes without proper signaling, running red lights or stop signs, making unsafe lane changes without adequate clearance, and failing to yield right-of-way to pedestrians or other vehicles. These behaviors significantly increase crash risk by reducing reaction time, limiting escape options, and creating unpredictable situations for other drivers. Research shows that aggressive driving contributes to over 50% of all traffic fatalities nationwide, making it one of the most serious threats on our roadways. The combination of speed and aggression is particularly deadly, as higher speeds exponentially increase both the likelihood of crashes and their severity.",
+                    "wordCount": 162,
+                    "readingTimeSeconds": 44
                 },
                 {
-                    "title": "Road Rage vs. Aggressive Driving",
-                    "content": "Road rage is criminal behavior involving assault with a motor vehicle or other dangerous weapon, while aggressive driving is a traffic offense. Road rage incidents often escalate from aggressive driving situations. Warning signs include honking, yelling, making obscene gestures, blocking other vehicles, or getting out of the vehicle to confront other drivers."
+                    "title": "Road Rage: Criminal vs. Traffic Violations",
+                    "content": "While aggressive driving is classified as a series of traffic violations, road rage crosses the line into criminal behavior involving intentional acts of violence or threats using a motor vehicle or other weapon. Road rage incidents often escalate from seemingly minor traffic situations, such as cutting off another driver, failing to signal, or driving slowly in the left lane. Warning signs of escalating road rage include prolonged honking, yelling or making obscene gestures, deliberately blocking other vehicles or preventing lane changes, following or stalking another driver, getting out of the vehicle to confront another driver, throwing objects at other vehicles, or using the vehicle as a weapon to ram or force another vehicle off the road. Road rage incidents can result in serious felony charges including assault, criminal mischief, reckless endangerment, and even attempted murder in severe cases. The consequences extend far beyond traffic penalties and can include substantial prison sentences, permanent criminal records, civil liability for damages, and lifelong impacts on employment and personal relationships.",
+                    "wordCount": 170,
+                    "readingTimeSeconds": 46
                 },
                 {
                     "title": "Preventing and Managing Aggressive Encounters",
-                    "content": "To avoid aggressive driving: plan adequate travel time, stay calm in traffic, don't take other drivers' actions personally, and use proper following distances. If confronted by an aggressive driver: don't make eye contact, don't respond to gestures, move to the right lane, and consider contacting law enforcement if threatened."
+                    "content": "Prevention is the most effective strategy for avoiding aggressive driving situations. Plan adequate travel time to reduce stress and time pressure, maintain calm emotional control even when other drivers make mistakes, avoid taking other drivers' actions personally since their behavior usually has nothing to do with you, use proper following distances to avoid pressure situations, stay in the right lane unless passing to avoid conflict with faster drivers, and signal early and clearly when changing lanes or turning. When confronted by an aggressive driver, prioritize safety over pride by avoiding eye contact which can be perceived as a challenge, not responding to gestures or attempts to provoke, moving to the right lane and allowing the aggressive driver to pass, maintaining your position if they try to cut you off rather than competing, pulling over safely if being followed or stalked, and contacting law enforcement immediately if you feel threatened. Never engage with aggressive drivers through gestures, honking, or blocking their movement, as these actions often escalate situations and can lead to dangerous confrontations.",
+                    "wordCount": 175,
+                    "readingTimeSeconds": 47
                 },
                 {
-                    "title": "The Psychology of Aggressive Driving",
-                    "content": "Aggressive driving often stems from stress, time pressure, anonymity behind the wheel, and personal frustrations. Factors that increase aggressive behavior include heavy traffic, running late, hot weather, and personal problems. Understanding these triggers helps drivers manage their emotions and respond appropriately to challenging situations."
+                    "title": "The Psychology Behind Aggressive Driving",
+                    "content": "Understanding the psychological factors that contribute to aggressive driving helps drivers recognize and control their own tendencies while better predicting and avoiding conflicts with others. Stress from work, personal relationships, financial pressures, or health issues can significantly lower a driver's tolerance for frustration and delay. Time pressure from running late, overscheduled lives, or unrealistic expectations about travel time often leads to risky decision-making and aggressive behaviors. The anonymity provided by being enclosed in a vehicle can reduce normal social inhibitions and make drivers feel disconnected from consequences. Personal attribution errors cause drivers to assume malicious intent in others' mistakes while excusing their own errors as unavoidable circumstances. Environmental factors that increase aggressive driving include heavy traffic congestion, hot weather conditions, construction zones with delays, and special events that increase traffic volume. Individual factors such as age (younger drivers show more aggression), gender (males are more likely to engage in aggressive driving), personality traits like competitiveness or impatience, and substance use all influence aggressive driving tendencies. Recognizing these factors allows drivers to take proactive steps to manage their emotional state and avoid becoming aggressive drivers themselves.",
+                    "wordCount": 190,
+                    "readingTimeSeconds": 51
                 }
             ]
         },
+        "videos": [
+            {
+                "id": "road-rage-scenarios-video",
+                "title": "Managing Road Rage Situations",
+                "duration": 220,
+                "description": "Role-playing scenarios for handling aggressive drivers"
+            }
+        ],
+        "charts": [
+            {
+                "id": "aggressive-driving",
+                "title": "Most Common Aggressive Driving Behaviors", 
+                "minViewTime": 35
+            }
+        ],
         "quiz": {
             "questions": [
                 {
