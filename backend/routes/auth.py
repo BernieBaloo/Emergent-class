@@ -22,7 +22,10 @@ async def register_user(user_data: UserCreate, db: AsyncIOMotorDatabase = Depend
         )
     
     # Validate age (must be 18 or older for defensive driving course)
-    age = (datetime.now() - user_data.dateOfBirth).days / 365.25
+    # Make both datetimes timezone-naive for comparison
+    now = datetime.now()
+    birth_date = user_data.dateOfBirth.replace(tzinfo=None) if user_data.dateOfBirth.tzinfo else user_data.dateOfBirth
+    age = (now - birth_date).days / 365.25
     if age < 18:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
