@@ -393,10 +393,13 @@ class CourseComplianceValidator:
         if time_comp:
             summary.append(f"⏰ TIME COMPLIANCE:")
             summary.append(f"   Required: {time_comp.get('required_minutes', 0)} minutes")
-            summary.append(f"   Calculated: {time_comp.get('calculated_minutes', 0)} minutes")
-            summary.append(f"   Reading time: {time_comp.get('reading_time_seconds', 0)/60:.1f} minutes")
-            summary.append(f"   Video time: {time_comp.get('video_time_seconds', 0)/60:.1f} minutes")
-            summary.append(f"   Chart time: {time_comp.get('chart_time_seconds', 0)/60:.1f} minutes")
+            summary.append(f"   Declared total: {time_comp.get('declared_total_duration', 0)} minutes")
+            summary.append(f"   Content time: {time_comp.get('content_minutes', 0)} minutes")
+            summary.append(f"   - Reading: {time_comp.get('reading_time_seconds', 0)/60:.1f} minutes")
+            summary.append(f"   - Videos: {time_comp.get('video_time_seconds', 0)/60:.1f} minutes")
+            summary.append(f"   - Charts: {time_comp.get('chart_time_seconds', 0)/60:.1f} minutes")
+            meets_req = "✅" if time_comp.get('meets_time_requirement', False) else "❌"
+            summary.append(f"   {meets_req} Meets requirement: {time_comp.get('meets_time_requirement', False)}")
             summary.append("")
         
         # Module compliance
