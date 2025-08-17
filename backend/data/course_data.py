@@ -487,7 +487,7 @@ COURSE_MODULES = [
     {
         "id": 7,
         "title": "Vehicle Emergencies and Sharing the Road",
-        "duration": 50,
+        "duration": 40,  # Minimum time required for this module
         "completed": False,
         "timeSpent": 0,
         "required": True,
