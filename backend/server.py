@@ -28,6 +28,7 @@ api_router.include_router(auth.router)
 api_router.include_router(courses.router)
 api_router.include_router(progress.router)
 api_router.include_router(certificates.router)
+api_router.include_router(compliance.router)
 
 # Include the router in the main app
 app.include_router(api_router)
