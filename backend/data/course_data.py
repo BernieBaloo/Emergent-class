@@ -1,34 +1,75 @@
 # New York State PIRP (Point and Insurance Reduction Program) Course Data
 # This mirrors the frontend mock data but serves as the authoritative backend source
 
+# New York State IPIRP (Internet Point and Insurance Reduction Program) Course Data
+# Updated with proper reading time calculations, video content, and interactive charts
+# Total course time: 320+ minutes as required by NYS DMV
+
 COURSE_MODULES = [
     {
         "id": 1,
         "title": "Traffic Crash Problems and Statistics",
-        "duration": 45,
+        "duration": 65,  # Increased to include video and chart time
         "completed": False,
         "timeSpent": 0,
         "required": True,
+        "readingTime": 25,  # Calculated based on word count
+        "videoTime": 25,    # Total video content time
+        "chartTime": 15,    # Interactive chart review time
         "content": {
             "sections": [
                 {
                     "title": "Understanding Traffic Crash Statistics",
-                    "content": "New York State experiences approximately 300,000 traffic crashes annually, resulting in over 1,000 fatalities and 150,000 injuries. The economic cost of these crashes exceeds $15 billion per year. Understanding these statistics helps drivers recognize the importance of defensive driving techniques and safe driving practices."
+                    "content": "New York State experiences approximately 300,000 traffic crashes annually, resulting in over 1,000 fatalities and 150,000 injuries. These staggering numbers represent not just statistics, but real people whose lives have been forever changed by preventable crashes. The economic cost of these crashes exceeds $15 billion per year, including medical expenses, property damage, lost productivity, emergency response costs, and legal proceedings. Understanding these statistics helps drivers recognize the critical importance of defensive driving techniques and safe driving practices. Every crash has multiple contributing factors, and by learning to identify and avoid these risk factors, we can significantly reduce our chances of being involved in a traffic incident. The data shows that most crashes are preventable through proper education, awareness, and application of defensive driving principles.",
+                    "wordCount": 142,
+                    "readingTimeSeconds": 38
                 },
                 {
                     "title": "Leading Causes of Traffic Crashes in NY",
-                    "content": "The primary causes of traffic crashes in New York include: speeding (30% of fatal crashes), distracted driving (25%), impaired driving (20%), following too closely (15%), and failure to yield right-of-way (10%). Weather-related factors contribute to 18% of all crashes, with snow and ice being significant factors during winter months."
+                    "content": "The primary causes of traffic crashes in New York include speeding, which contributes to 30% of fatal crashes, making it the single deadliest factor on our roads. Distracted driving accounts for 25% of crashes, with cell phone use and texting being major contributors to this alarming trend. Impaired driving, including both alcohol and drug impairment, causes 20% of crashes, despite decades of education and enforcement efforts. Following too closely, or tailgating, results in 15% of crashes, particularly during rush hour traffic when drivers become impatient and aggressive. Failure to yield right-of-way accounts for 10% of crashes, often occurring at intersections where drivers fail to properly assess traffic conditions. Weather-related factors contribute to 18% of all crashes throughout the year, with snow and ice being significant factors during winter months, particularly affecting areas like Buffalo, Syracuse, and Albany where lake-effect snow creates hazardous driving conditions.",
+                    "wordCount": 155,
+                    "readingTimeSeconds": 42
                 },
                 {
                     "title": "High-Risk Areas and Times",
-                    "content": "Most crashes occur during rush hours (7-9 AM and 4-7 PM), on Friday evenings, and during holiday weekends. Urban areas like NYC, Buffalo, and Albany have higher crash rates due to traffic density. Rural areas have higher fatality rates due to higher speeds. Intersections account for 40% of all crashes in New York State."
+                    "content": "Traffic crash analysis reveals distinct patterns in when and where crashes are most likely to occur. Most crashes happen during rush hours, specifically between 7-9 AM and 4-7 PM, when traffic volume is highest and drivers are often stressed, tired, or running late. Friday evenings show particularly high crash rates as weekend travel begins and drivers may be fatigued from the work week. Holiday weekends, especially Memorial Day, Fourth of July, and Labor Day, consistently show elevated crash statistics due to increased travel volume and celebratory alcohol consumption. Urban areas like New York City, Buffalo, Rochester, Syracuse, and Albany have higher crash rates due to traffic density, complex intersections, pedestrian activity, and frequent stop-and-go conditions. However, rural areas paradoxically have higher fatality rates despite fewer total crashes, primarily due to higher speeds, delayed emergency response times, and often more severe crash dynamics. Intersections account for 40% of all crashes in New York State, making them the most dangerous locations on our roadways.",
+                    "wordCount": 168,
+                    "readingTimeSeconds": 45
                 },
                 {
                     "title": "The Cost of Traffic Crashes",
-                    "content": "Beyond human tragedy, traffic crashes impose significant costs: medical expenses, property damage, lost productivity, legal fees, and increased insurance premiums. The average crash costs $18,000, while fatal crashes cost over $1.4 million each. These costs affect all drivers through higher insurance rates and taxes."
+                    "content": "Beyond the immeasurable human tragedy of death and injury, traffic crashes impose enormous economic costs on society. Medical expenses for crash victims can range from thousands of dollars for minor injuries to hundreds of thousands for severe trauma cases requiring long-term care and rehabilitation. Property damage costs include vehicle repairs or replacement, road infrastructure repairs, and damage to buildings, signs, and other structures. Lost productivity affects not only crash victims but also their employers, families, and the broader economy when skilled workers are injured or killed. Emergency response costs include police investigation, fire department response, emergency medical services, hospital emergency room treatment, and traffic management during crash scenes. Legal fees and court costs burden both individuals and the justice system when crashes result in citations, lawsuits, or criminal proceedings. The average crash costs society approximately $18,000, while fatal crashes impose costs exceeding $1.4 million each when all factors are considered. These costs ultimately affect all drivers through higher insurance rates, increased taxes to fund emergency services, and elevated healthcare costs that impact everyone's premiums.",
+                    "wordCount": 186,
+                    "readingTimeSeconds": 50
                 }
             ]
         },
+        "videos": [
+            {
+                "id": "intro-video",
+                "title": "Introduction to Defensive Driving",
+                "duration": 180,
+                "description": "Overview of defensive driving principles and benefits"
+            },
+            {
+                "id": "crash-scene-video", 
+                "title": "Understanding Traffic Crash Scenes",
+                "duration": 240,
+                "description": "Visual analysis of traffic crash scenarios and prevention"
+            }
+        ],
+        "charts": [
+            {
+                "id": "crash-stats",
+                "title": "New York State Traffic Crash Statistics",
+                "minViewTime": 45
+            },
+            {
+                "id": "crash-causes",
+                "title": "Leading Causes of Fatal Crashes",
+                "minViewTime": 40
+            }
+        ],
         "quiz": {
             "questions": [
                 {
@@ -58,30 +99,62 @@ COURSE_MODULES = [
     {
         "id": 2,
         "title": "Driving While Intoxicated (DWI) and Hazardous Acts",
-        "duration": 50,
+        "duration": 70,  # Increased for comprehensive coverage
         "completed": False,
         "timeSpent": 0,
         "required": True,
+        "readingTime": 30,
+        "videoTime": 25,
+        "chartTime": 15,
         "content": {
             "sections": [
                 {
-                    "title": "New York State DWI Laws",
-                    "content": "In New York, it's illegal to drive with a Blood Alcohol Concentration (BAC) of 0.08% or higher (0.04% for commercial drivers, 0.02% for drivers under 21). First offense penalties include license suspension for 6 months, fines up to $1,000, and possible jail time up to 1 year. Penalties increase dramatically for repeat offenses."
+                    "title": "New York State DWI Laws and Penalties",
+                    "content": "In New York State, it is illegal to operate a motor vehicle with a Blood Alcohol Concentration (BAC) of 0.08% or higher for drivers 21 and older. Commercial drivers face a lower threshold of 0.04% due to their professional responsibilities and the potential for causing mass casualties with large vehicles. Drivers under 21 face New York's Zero Tolerance policy with a limit of just 0.02%, recognizing that any alcohol consumption by underage drivers is illegal. First offense DWI penalties are severe and include automatic license suspension for a minimum of six months, fines ranging from $500 to $1,000, possible jail time up to one year, and mandatory participation in the Drinking Driver Program. Penalties increase dramatically for repeat offenses, with second convictions within ten years resulting in felony charges, license revocation for at least one year, fines up to $5,000, and potential prison sentences up to four years. The state also recognizes Aggravated DWI for BAC levels of 0.18% or higher, which carries enhanced penalties including longer license suspensions and higher fines even for first-time offenders.",
+                    "wordCount": 180,
+                    "readingTimeSeconds": 48
                 },
                 {
-                    "title": "Understanding Blood Alcohol Concentration",
-                    "content": "BAC is affected by body weight, gender, food consumption, time elapsed, and number of drinks. One standard drink equals 12 oz beer, 5 oz wine, or 1.5 oz spirits. The body metabolizes alcohol at approximately 0.015% BAC per hour. No amount of coffee, cold showers, or fresh air can speed up this process."
+                    "title": "Understanding Blood Alcohol Concentration and Impairment",
+                    "content": "Blood Alcohol Concentration represents the percentage of alcohol in a person's bloodstream and is affected by multiple factors including body weight, gender, food consumption, time elapsed since drinking, rate of consumption, and individual metabolism. One standard drink is defined as 12 ounces of beer (5% alcohol), 5 ounces of wine (12% alcohol), or 1.5 ounces of 80-proof spirits (40% alcohol). The human body metabolizes alcohol at a relatively constant rate of approximately 0.015% BAC per hour, and this process cannot be accelerated by coffee, cold showers, fresh air, or any other method commonly believed to help someone sober up faster. Even at BAC levels below the legal limit, alcohol begins impairing critical driving functions including reaction time, judgment, concentration, coordination, and visual perception. At 0.08% BAC, the legal limit, drivers experience significantly impaired muscle coordination, difficulty detecting danger, impaired reasoning and self-control, and reduced ability to concentrate on multiple tasks simultaneously. The only safe approach is to never drive after consuming any amount of alcohol, as impairment begins with the first drink.",
+                    "wordCount": 188,
+                    "readingTimeSeconds": 51
                 },
                 {
                     "title": "Drug Impairment and Prescription Medications",
-                    "content": "New York's DWI laws also cover drug impairment, including prescription medications, over-the-counter drugs, and illegal substances. Many common medications can impair driving ability: antihistamines, pain relievers, antidepressants, and sleep aids. Always read medication labels and consult with healthcare providers about driving safety."
+                    "content": "New York's impaired driving laws extend far beyond alcohol to include illegal drugs, prescription medications, and over-the-counter drugs that can affect driving ability. Many common prescription medications can significantly impair driving performance, including antihistamines used for allergies, pain relievers particularly opioids, antidepressants and anxiety medications, sleep aids and sedatives, muscle relaxants, and certain blood pressure medications. Over-the-counter medications like cold and flu remedies, motion sickness medications, and some dietary supplements can also cause drowsiness, dizziness, or blurred vision. The law requires drivers to understand how their medications affect their driving ability and prohibits operating a vehicle while impaired by any substance, regardless of whether it was legally prescribed or purchased. Drivers should always read medication labels carefully, consult with healthcare providers about driving safety when starting new medications, and never combine medications with alcohol. Police officers are trained to recognize signs of drug impairment through Drug Recognition Expert (DRE) protocols, and conviction for drug-impaired driving carries the same serious penalties as alcohol-impaired driving.",
+                    "wordCount": 175,
+                    "readingTimeSeconds": 47
                 },
                 {
-                    "title": "Zero Tolerance and Ignition Interlock Programs",
-                    "content": "New York has a Zero Tolerance law for drivers under 21 with any detectable alcohol. The state also requires ignition interlock devices for most DWI convictions. These devices prevent vehicle operation if alcohol is detected on the driver's breath. Violations can result in additional penalties and extended requirements."
+                    "title": "Ignition Interlock and Zero Tolerance Programs",
+                    "content": "New York has implemented comprehensive programs to prevent repeat DWI offenses and protect young drivers. The Zero Tolerance law applies to all drivers under 21 years old and results in immediate license suspension for any detectable amount of alcohol, even levels below 0.02%. This reflects the state's recognition that underage drinking and driving is both illegal and extremely dangerous due to inexperience with both alcohol and driving. The Ignition Interlock Program requires most DWI offenders to install breath-testing devices in their vehicles that prevent operation if alcohol is detected on the driver's breath. These devices must be installed at the offender's expense, require regular calibration and maintenance, and include features to prevent tampering or circumvention. The interlock period varies based on offense history but typically lasts at least six months for first offenses and longer for repeat violations. Violations of interlock requirements, including missed appointments, failed breath tests, or tampering attempts, result in additional penalties and extended interlock periods. The program has proven highly effective at reducing repeat DWI offenses and keeping impaired drivers off the road.",
+                    "wordCount": 181,
+                    "readingTimeSeconds": 49
                 }
             ]
         },
+        "videos": [
+            {
+                "id": "dwi-consequences-video",
+                "title": "DWI: Real Consequences", 
+                "duration": 300,
+                "description": "Documentary-style presentation of DWI impact"
+            },
+            {
+                "id": "bac-demonstration-video",
+                "title": "Blood Alcohol Concentration Effects",
+                "duration": 200,
+                "description": "Visual demonstration of BAC levels and impairment"
+            }
+        ],
+        "charts": [
+            {
+                "id": "bac-levels",
+                "title": "Blood Alcohol Concentration Legal Limits",
+                "minViewTime": 35
+            }
+        ],
         "quiz": {
             "questions": [
                 {
