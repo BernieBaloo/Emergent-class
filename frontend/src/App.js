@@ -23,6 +23,7 @@ function App() {
     const savedModules = localStorage.getItem('defensiveDrivingModules');
     const savedCurrentModule = localStorage.getItem('currentModule');
     const savedCourseCompleted = localStorage.getItem('courseCompleted');
+    const savedStudentName = localStorage.getItem('studentName');
 
     if (savedModules) {
       setModules(JSON.parse(savedModules));
@@ -36,6 +37,10 @@ function App() {
 
     if (savedCourseCompleted) {
       setCourseCompleted(JSON.parse(savedCourseCompleted));
+    }
+
+    if (savedStudentName) {
+      setStudentName(savedStudentName);
     }
   }, []);
 
