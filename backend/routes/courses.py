@@ -4,7 +4,7 @@ from typing import List
 
 from data.course_data import COURSE_MODULES, FINAL_EXAM, COURSE_REQUIREMENTS
 from models.course import CourseModule, FinalExam, CourseRequirements
-from server import get_database
+from database import get_database
 
 router = APIRouter(prefix="/courses", tags=["courses"])
 
