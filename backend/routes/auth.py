@@ -45,7 +45,7 @@ async def register_user(user_data: UserCreate, db: AsyncIOMotorDatabase = Depend
     
     # Insert user into database
     result = await db.users.insert_one(user.dict(by_alias=True))
-    user.id = result.inserted_id
+    # The ID is already set by the model's default_factory
     
     # Create access token
     access_token = create_access_token(data={"sub": str(user.id)})
