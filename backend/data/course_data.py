@@ -564,7 +564,7 @@ COURSE_MODULES = [
     {
         "id": 8,
         "title": "New York Traffic Laws and Regulations",
-        "duration": 60,
+        "duration": 40,  # Minimum time required for this module
         "completed": False,
         "timeSpent": 0,
         "required": True,
