@@ -304,6 +304,18 @@ COURSE_MODULES = [
                 "description": "Demonstration of reaction time with various distractions"
             }
         ],
+        "charts": [
+            {
+                "id": "distraction-types",
+                "title": "Types of Driving Distractions",
+                "minViewTime": 30
+            },
+            {
+                "id": "texting-crash-risk",
+                "title": "Texting While Driving Risk Statistics",
+                "minViewTime": 25
+            }
+        ],
         "quiz": {
             "questions": [
                 {
