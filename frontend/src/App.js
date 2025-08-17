@@ -57,9 +57,15 @@ function App() {
   const handleModuleSelect = (moduleId) => {
     if (moduleId === 'final-exam') {
       setShowFinalExam(true);
+      setShowCompliance(false);
       setCurrentModule('final-exam');
+    } else if (moduleId === 'compliance') {
+      setShowCompliance(true);
+      setShowFinalExam(false);
+      setCurrentModule('compliance');
     } else {
       setShowFinalExam(false);
+      setShowCompliance(false);
       setCurrentModule(moduleId);
     }
   };
