@@ -222,9 +222,9 @@ async def submit_final_exam(
                 certificate_id = certificate.certificateId
     
     # Save progress to database
-    await db.user_progress.replace_one(
+    await db.user_progress.update_one(
         {"userId": ObjectId(current_user_id)},
-        progress.dict(by_alias=True),
+        {"$set": progress.dict(by_alias=True, exclude={"id"})},
         upsert=True
     )
     
