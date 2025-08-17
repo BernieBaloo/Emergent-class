@@ -5,8 +5,8 @@ API routes for course compliance validation
 from fastapi import APIRouter, Depends, HTTPException
 from typing import Dict, Any
 import logging
-from ..course_compliance_validator import CourseComplianceValidator, validate_course_compliance, get_compliance_report
-from ..auth import get_current_user_id
+from course_compliance_validator import CourseComplianceValidator, validate_course_compliance, get_compliance_report
+from auth import get_current_user_id
 
 router = APIRouter(prefix="/compliance", tags=["compliance"])
 logger = logging.getLogger(__name__)
