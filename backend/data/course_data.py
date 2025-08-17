@@ -518,6 +518,18 @@ COURSE_MODULES = [
                 "description": "Step-by-step emergency response techniques"
             }
         ],
+        "charts": [
+            {
+                "id": "stopping-distances",
+                "title": "Vehicle Stopping Distances by Type",
+                "minViewTime": 30
+            },
+            {
+                "id": "blind-spot-zones",
+                "title": "Commercial Vehicle Blind Spot Zones",
+                "minViewTime": 25
+            }
+        ],
         "quiz": {
             "questions": [
                 {
