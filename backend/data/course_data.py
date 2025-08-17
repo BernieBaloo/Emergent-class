@@ -9,7 +9,7 @@ COURSE_MODULES = [
     {
         "id": 1,
         "title": "Traffic Crash Problems and Statistics",
-        "duration": 65,  # Increased to include video and chart time
+        "duration": 40,  # Minimum time required for this module
         "completed": False,
         "timeSpent": 0,
         "required": True,
