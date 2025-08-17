@@ -930,13 +930,21 @@ class NYSPIRPAPITester:
             
             # Course content tests
             self.test_get_course_modules,
+            self.test_course_modules_ipirp_compliance,  # NEW: IPIRP compliance check
             self.test_get_final_exam,
             self.test_get_course_requirements,
             self.test_get_module_quiz,
             self.test_get_module_quiz_invalid,
             
+            # NEW: IPIRP Compliance tests (HIGH PRIORITY)
+            self.test_compliance_validate,
+            self.test_compliance_report,
+            self.test_compliance_summary,
+            self.test_compliance_unauthorized,
+            
             # Progress tracking tests
             self.test_get_user_progress,
+            self.test_user_progress_race_condition,  # NEW: Test race condition issue
             self.test_update_time_spent,
             self.test_submit_quiz_passing,
             self.test_submit_quiz_failing,
