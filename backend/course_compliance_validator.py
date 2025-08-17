@@ -14,7 +14,7 @@ IPIRP Requirements:
 """
 
 from typing import Dict, List, Any, Tuple
-from .data.course_data import COURSE_MODULES, FINAL_EXAM, COURSE_REQUIREMENTS
+from data.course_data import COURSE_MODULES, FINAL_EXAM, COURSE_REQUIREMENTS
 import logging
 
 # Configure logging
